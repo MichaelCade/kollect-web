@@ -52,7 +52,7 @@ Grouped the way the app presents them:
 
 - **Cloud** — AWS, Azure, GCP (Oracle Cloud coming soon)
 - **Cloud-Native** — Kubernetes, Red Hat OpenShift, Docker
-- **DevOps** — Terraform, HashiCorp Vault (GitHub, Azure DevOps, Jira, Confluence coming soon)
+- **DevOps** — Terraform, HashiCorp Vault, GitHub, Azure DevOps, Jira, Confluence (Power Platform coming soon)
 - **Virtualization** — VMware vSphere, Microsoft Hyper-V, Proxmox VE, Nutanix AHV (HPE, XCP-ng, OpenStack coming soon)
 
 Plus cross-cutting capabilities: **Snapshot Hunter**, **Cost Explorer**, **Platform Mapper**, a native **MCP server** for AI tools, and **Veeam Scenario Builder** CSV export.

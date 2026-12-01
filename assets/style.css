@@ -792,6 +792,10 @@ body {
     background: linear-gradient(135deg, #0078D4, #005A9E);
 }
 
+.platform-badge.atlassian {
+    background: linear-gradient(135deg, #0052CC, #0747A6);
+}
+
 .platform-badge.cost {
     background: linear-gradient(135deg, #28A745, #1E7E34);
 }
