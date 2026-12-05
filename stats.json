@@ -1,5 +1,43 @@
 [
   {
+    "release": "0.1.27",
+    "date": "2026-12-05T09:17:47Z",
+    "assets": [
+      {
+        "name": "kollect-darwin-amd64",
+        "downloads": 0
+      },
+      {
+        "name": "kollect-darwin-arm64",
+        "downloads": 0
+      },
+      {
+        "name": "kollect-linux-386",
+        "downloads": 0
+      },
+      {
+        "name": "kollect-linux-amd64",
+        "downloads": 0
+      },
+      {
+        "name": "kollect-linux-arm64",
+        "downloads": 0
+      },
+      {
+        "name": "kollect-windows-386.exe",
+        "downloads": 0
+      },
+      {
+        "name": "kollect-windows-amd64.exe",
+        "downloads": 0
+      },
+      {
+        "name": "kollect-windows-arm64.exe",
+        "downloads": 0
+      }
+    ]
+  },
+  {
     "release": "0.1.26",
     "date": "2026-12-01T23:27:50Z",
     "assets": [
