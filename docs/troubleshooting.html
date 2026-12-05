@@ -219,6 +219,50 @@ export VAULT_TOKEN="s.abc123..."
             </ol>
         </div>
 
+        <h3>GitHub</h3>
+        <div class="error">
+            <p><strong>GitHub returns 403 or 404.</strong></p>
+            <ol>
+                <li>Without a token, collection is limited to 60 requests/hour and sees public data only. Add <code>--github-token</code> or set <code>GITHUB_TOKEN</code>.</li>
+                <li>A 404 for a private org, user or repo usually means a token is needed; otherwise check the target name.</li>
+                <li>Org members and teams (<code>--github-include-members</code>) need a token and an org target.</li>
+                <li>GitHub Enterprise Server: pass the API base URL, e.g. <code>--github-base-url https://ghe.example.com/api/v3/</code>. In the UI, local tokens for GHES come from <code>GH_ENTERPRISE_TOKEN</code> or <code>gh auth login --hostname &lt;host&gt;</code>.</li>
+            </ol>
+        </div>
+
+        <h3>Azure DevOps</h3>
+        <div class="error">
+            <p><strong>Azure DevOps returns 401 or 403.</strong></p>
+            <ol>
+                <li>Provide a PAT (<code>--ado-token</code>, <code>AZDO_TOKEN</code>, <code>AZDO_PAT</code> or <code>AZURE_DEVOPS_EXT_PAT</code>), or run <code>az login</code> so Kollect can use the Azure CLI.</li>
+                <li>A 403 means the credential lacks scope — Code (Read) and Project and Team (Read) are enough.</li>
+                <li>Check the organization name/URL (and <code>--ado-project</code>, if set).</li>
+                <li>Credentials found on the machine are only used for Azure DevOps Services (dev.azure.com); for Azure DevOps Server, paste a PAT.</li>
+            </ol>
+        </div>
+
+        <h3>Jira &amp; Confluence Cloud</h3>
+        <div class="error">
+            <p><strong>Jira or Confluence returns 401/403, or parts of the inventory are missing.</strong></p>
+            <ol>
+                <li>Set <code>ATLASSIAN_SITE</code>, <code>ATLASSIAN_EMAIL</code> and <code>ATLASSIAN_API_TOKEN</code> (or the <code>JIRA_*</code> / <code>CONFLUENCE_*</code> overrides). The token must belong to that site and account.</li>
+                <li>Classic tokens work directly against <code>{site}.atlassian.net</code>. Scoped tokens are routed through the <code>api.atlassian.com</code> gateway automatically, need the product's read scopes, and are tied to one product — use <code>JIRA_API_TOKEN</code> and <code>CONFLUENCE_API_TOKEN</code> for separate tokens.</li>
+                <li>An ordinary account only sees the projects and spaces it can access. Workflows, schemes and the audit log need a Jira or Confluence administrator; anything unreadable is skipped with a collection note.</li>
+                <li>Large sites are sampled: beyond <code>--jira-max-scan-issues</code> (20,000) or <code>--confluence-max-scan-pages</code> (10,000), content figures are extrapolated and marked "est." in the UI. Raise the budget or turn the scan off with <code>--jira-scan-content=false</code> / <code>--confluence-scan-content=false</code>.</li>
+            </ol>
+        </div>
+
+        <h3>PostgreSQL inventory history</h3>
+        <div class="warning">
+            <p><strong>"Warning: inventory history disabled for this run".</strong></p>
+            <ol>
+                <li>A database failure never stops a collection — Kollect prints the warning and the run completes without being saved.</li>
+                <li>Check <code>--db-host</code> / <code>KOLLECT_DB_HOST</code> (or <code>KOLLECT_DATABASE_URL</code>), the port, user and <code>--db-sslmode</code>. A missing password is prompted for in an interactive terminal.</li>
+                <li>If the database does not exist, the login needs <code>CREATEDB</code> for Kollect to create it.</li>
+                <li>A read-only role connects in browse-only mode: runs can be listed and opened but not saved or deleted.</li>
+            </ol>
+        </div>
+
         <h2>Port 8080 already in use</h2>
         <div class="warning">
             <p><strong>Error: "bind: address already in use".</strong></p>
@@ -245,7 +289,7 @@ curl -I https://compute.googleapis.com</code></pre></div>
 
         <h2>FAQ</h2>
         <h3>Does Kollect store my data or credentials?</h3>
-        <p>No. Kollect never persists credentials, and inventory data is held in memory only — it is not written to disk unless you use <code>--output</code> or export from the browser.</p>
+        <p>No. Kollect never persists credentials, and inventory data is held in memory only — it is not written anywhere unless you use <code>--output</code>, export from the browser, or connect your own PostgreSQL database for inventory history.</p>
 
         <h3>Is Kollect read-only?</h3>
         <p>Yes. Kollect only performs read operations. Use least-privilege, read-only accounts.</p>

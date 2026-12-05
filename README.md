@@ -51,11 +51,12 @@ Invoke-WebRequest -Uri "https://github.com/MichaelCade/kollect-web/releases/late
 Grouped the way the app presents them:
 
 - **Cloud** — AWS, Azure, GCP (Oracle Cloud coming soon)
-- **Cloud-Native** — Kubernetes, Red Hat OpenShift, Docker
-- **DevOps** — Terraform, HashiCorp Vault, GitHub, Azure DevOps, Jira, Confluence (Power Platform coming soon)
-- **Virtualization** — VMware vSphere, Microsoft Hyper-V, Proxmox VE, Nutanix AHV (HPE, XCP-ng, OpenStack coming soon)
+- **Cloud-Native** — Kubernetes (including KubeVirt VMs), Red Hat OpenShift, Docker (SUSE Rancher coming soon)
+- **Data Clouds** — coming soon: Databricks, Snowflake, Microsoft Fabric, Microsoft Power Platform
+- **DevOps** — Terraform, HashiCorp Vault, GitHub, Azure DevOps, Atlassian Jira Cloud, Atlassian Confluence Cloud (GitLab and Bitbucket Cloud coming soon)
+- **Virtualization** — VMware vSphere, Microsoft Hyper-V, Proxmox VE, Nutanix AHV (HPE VM Essentials, XCP-ng, OpenStack coming soon)
 
-Plus cross-cutting capabilities: **Snapshot Hunter**, **Cost Explorer**, **Platform Mapper**, a native **MCP server** for AI tools, and **Veeam Scenario Builder** CSV export.
+Plus cross-cutting capabilities: **Snapshot Hunter**, **Cost Explorer** (estimates), **Platform Mapper** (experimental), a native **MCP server** for AI tools, **Veeam Scenario Builder** CSV export, **masked exports**, and optional **PostgreSQL inventory history**.
 
 ## 🏗️ Repository structure
 

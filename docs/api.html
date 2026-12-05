@@ -78,7 +78,7 @@
     <main class="doc-content">
         <h1>API Reference</h1>
 
-        <p>While Kollect is running, it exposes a small REST API that the web interface (and the built-in MCP server) use. It listens on <code>http://localhost:8080</code> by default and binds to loopback only — the API is unauthenticated, so it is never exposed to other hosts. Change the port with <code>--port</code> or <code>KOLLECT_PORT</code>.</p>
+        <p>While Kollect is running, it exposes a small REST API that the web interface (and the built-in MCP server) use. It listens on <code>http://localhost:8080</code> by default and binds to loopback only by default — the API is unauthenticated, so it is not exposed to other hosts unless you change the bind address with <code>KOLLECT_BIND</code>. Change the port with <code>--port</code> or <code>KOLLECT_PORT</code>.</p>
 
         <h2>Base URL</h2>
         <div class="code-block"><pre><code>http://localhost:8080/api</code></pre></div>
@@ -114,6 +114,7 @@
   "hyperv":     { ... },
   "nutanix":    { ... }
 }</code></pre></div>
+        <p>A single-platform collection (including GitHub, Azure DevOps, Jira and Confluence) returns that platform's data directly.</p>
 
         <h2>Snapshots &amp; costs</h2>
         <div class="endpoint">
@@ -135,11 +136,21 @@
         <div class="endpoint">
             <h3><span class="method get">GET</span> /api/check-credentials</h3>
             <p>Report which platforms have working credentials — used for the connection badges in the UI.</p>
-            <div class="code-block"><pre><code>{ "aws": true, "azure": false, "gcp": true, "kubernetes": true, "docker": true, "terraform": false, "vsphere": false }</code></pre></div>
+            <div class="code-block"><pre><code>{ "aws": true, "azure": false, "gcp": true, "kubernetes": true, "docker": true, "terraform": false, "vsphere": false, "github": true, "jira": false, ... }</code></pre></div>
         </div>
         <div class="endpoint">
-            <h3><span class="method post">POST</span> /api/export/scenario</h3>
-            <p>Generate a Veeam Scenario Builder CSV from the collected data.</p>
+            <h3><span class="method get">GET</span> /api/export/scenario</h3>
+            <p>Download the loaded inventory as a Veeam Scenario Builder CSV (AWS, Azure, GCP, vSphere, Proxmox, Hyper-V or Nutanix).</p>
+            <h4>Query parameters</h4>
+            <ul>
+                <li><code>platform</code> — provider to export (auto-detected when omitted)</li>
+                <li><code>mode=aggregate</code> — one summary row per sheet</li>
+                <li><code>mask</code> — comma-separated <code>names</code>, <code>network</code>, <code>ids</code>, <code>people</code>, or <code>all</code></li>
+            </ul>
+        </div>
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/export/json</h3>
+            <p>Return the loaded inventory as JSON, masked server-side when <code>?mask=</code> is given (same categories as above). Within one session, pseudonyms match those in a masked Scenario CSV.</p>
         </div>
 
         <h2>Platform connection endpoints</h2>
@@ -166,8 +177,33 @@
                 <tr><td>POST</td><td><code>/api/hyperv/connect</code></td><td>Connect to Hyper-V and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/proxmox/connect</code></td><td>Connect to Proxmox VE and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/nutanix/connect</code></td><td>Connect to Nutanix Prism and collect</td></tr>
+                <tr><td>POST</td><td><code>/api/github/connect</code></td><td>Collect GitHub. Body: <code>target</code> (required: org, user or <code>owner/repo</code>), <code>token</code>, <code>useLocalToken</code>, <code>baseURL</code>, <code>includeMembers</code>, <code>maxRepos</code>, <code>enrichMax</code></td></tr>
+                <tr><td>GET</td><td><code>/api/github/status</code></td><td>Whether a GitHub token exists on this machine: <code>{ "localToken": true, "source": "gh CLI" }</code> (never the token)</td></tr>
+                <tr><td>POST</td><td><code>/api/azuredevops/connect</code></td><td>Collect Azure DevOps. Body: <code>organization</code> (required), <code>token</code> or <code>useLocalToken</code>, <code>project</code>, <code>includeCICD</code>, <code>includeAccess</code>, <code>includeBoards</code>, <code>includeArtifacts</code>, <code>includeGovernance</code> (each defaults to true), <code>maxRepos</code>, <code>enrichMax</code></td></tr>
+                <tr><td>GET</td><td><code>/api/azuredevops/status</code></td><td>Whether a local credential (PAT env var or Azure CLI) exists: <code>{ "localToken", "source" }</code></td></tr>
+                <tr><td>POST</td><td><code>/api/jira/connect</code></td><td>Collect Jira Cloud. Body: <code>site</code>, <code>email</code>, <code>token</code> (or <code>useLocalToken</code>), <code>projects</code>, <code>includeBoards</code>, <code>includeConfig</code>, <code>includeUsers</code>, <code>includeServiceManagement</code>, <code>includeAudit</code>, <code>scanContent</code>, <code>maxScanIssues</code></td></tr>
+                <tr><td>GET</td><td><code>/api/jira/status</code></td><td>Whether a Jira credential is set in the environment: <code>{ "localToken", "site", "email", "source" }</code> (never the token)</td></tr>
+                <tr><td>POST</td><td><code>/api/confluence/connect</code></td><td>Collect Confluence Cloud. Body: <code>site</code>, <code>email</code>, <code>token</code> (or <code>useLocalToken</code>), <code>spaces</code>, <code>includePersonalSpaces</code>, <code>includePermissions</code>, <code>includeLabels</code>, <code>includeUsers</code>, <code>includeAudit</code>, <code>scanContent</code>, <code>maxScanPages</code></td></tr>
+                <tr><td>GET</td><td><code>/api/confluence/status</code></td><td>Whether a Confluence credential is set in the environment: <code>{ "localToken", "site", "email", "source" }</code></td></tr>
             </tbody>
         </table>
+        <p>Connect endpoints replace the loaded inventory and return <code>{ "status": "success", "message": "..." }</code>. With <code>useLocalToken</code>, the credential is read on the server and never sent to the browser.</p>
+
+        <h2>Inventory history (PostgreSQL)</h2>
+        <p>Optional. These endpoints are always registered; everything except <code>status</code> and <code>connect</code> returns <code>409</code> (<code>HISTORY_NOT_CONNECTED</code>) when no database is connected.</p>
+        <table class="flag-table">
+            <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+            <tbody>
+                <tr><td>GET</td><td><code>/api/history/status</code></td><td><code>{ "connected", "display", "serverVersion", "readOnly", "runCount" }</code></td></tr>
+                <tr><td>POST</td><td><code>/api/history/connect</code></td><td>Connect. Body: <code>url</code> or <code>host</code>, plus <code>port</code>, <code>database</code>, <code>user</code>, <code>password</code>, <code>sslmode</code>. Returns the status (plus <code>createdDatabase</code> when Kollect created it)</td></tr>
+                <tr><td>DELETE</td><td><code>/api/history/connect</code></td><td>Disconnect</td></tr>
+                <tr><td>GET</td><td><code>/api/history/runs</code></td><td>List runs: <code>{ "runs": [...] }</code>. Filters: <code>customer</code>, <code>platform</code>, <code>since</code> (RFC 3339), <code>limit</code></td></tr>
+                <tr><td>POST</td><td><code>/api/history/runs</code></td><td>Save the loaded inventory as a new run (<code>201</code>). Optional body: <code>label</code>, <code>customer</code>, <code>target</code>. A read-only role gets <code>403</code></td></tr>
+                <tr><td>POST</td><td><code>/api/history/runs/{id}/load</code></td><td>Open a run as the current inventory. For a multi-platform run, pass <code>?platform=</code>; without it the response lists the choices in <code>choose</code></td></tr>
+                <tr><td>DELETE</td><td><code>/api/history/runs/{id}</code></td><td>Delete a run (<code>403</code> for a read-only role)</td></tr>
+            </tbody>
+        </table>
+        <p>Each run carries <code>id</code>, <code>collectedAt</code>, <code>storedAt</code>, <code>platforms</code>, <code>target</code>, <code>customer</code>, <code>source</code>, <code>label</code>, <code>filename</code> and <code>kollectVersion</code>.</p>
 
         <h2>MCP server</h2>
         <p>Running <code>./kollect --mcp</code> starts a Model Context Protocol server (stdio) alongside the API, exposing three tools that read from the endpoints above:</p>
@@ -189,6 +225,13 @@ curl http://localhost:8080/api/check-credentials
 curl http://localhost:8080/api/snapshots
 curl "http://localhost:8080/api/costs?platform=aws"
 
+# Masked JSON export of the loaded inventory
+curl "http://localhost:8080/api/export/json?mask=all"
+
+# History: status and the 10 most recent runs
+curl http://localhost:8080/api/history/status
+curl "http://localhost:8080/api/history/runs?limit=10"
+
 # Import a previously exported inventory
 curl -X POST http://localhost:8080/api/import \
   -H "Content-Type: application/json" \
@@ -196,8 +239,8 @@ curl -X POST http://localhost:8080/api/import \
 
         <div class="info">
             <ul>
-                <li>Data is held in memory while Kollect runs — use <code>--output</code> to persist it.</li>
-                <li>The server binds to <code>127.0.0.1</code> only and requires no authentication.</li>
+                <li>Data is held in memory while Kollect runs — use <code>--output</code> or PostgreSQL history to persist it.</li>
+                <li>The server binds to <code>127.0.0.1</code> by default (<code>KOLLECT_BIND</code> overrides it) and requires no authentication.</li>
                 <li>Requests must be same-origin (a browser same-origin guard is enforced).</li>
             </ul>
         </div>

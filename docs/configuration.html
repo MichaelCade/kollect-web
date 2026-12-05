@@ -81,7 +81,8 @@
 
         <h2>Basic usage</h2>
         <div class="code-block">
-            <pre><code># Discover everything with detected credentials
+            <pre><code># AWS, Azure, GCP, Kubernetes, Docker and vSphere
+# (wherever credentials are detected)
 ./kollect --inventory all
 
 # Web interface only (import/view existing data)
@@ -100,6 +101,10 @@
 ./kollect --inventory proxmox
 ./kollect --inventory hyperv
 ./kollect --inventory nutanix
+./kollect --inventory github
+./kollect --inventory azuredevops
+./kollect --inventory jira
+./kollect --inventory confluence
 
 # Snapshots across all platforms
 ./kollect --snapshots
@@ -118,7 +123,7 @@
                 <tr><th>Flag</th><th>Description</th><th>Example</th></tr>
             </thead>
             <tbody>
-                <tr><td><code>--inventory</code></td><td>Type of inventory to collect (<code>all</code>, <code>kubernetes</code>, <code>openshift</code>, <code>aws</code>, <code>azure</code>, <code>gcp</code>, <code>terraform</code>, <code>vault</code>, <code>docker</code>, <code>vsphere</code>, <code>proxmox</code>, <code>hyperv</code>, <code>nutanix</code>)</td><td><code>--inventory aws</code></td></tr>
+                <tr><td><code>--inventory</code></td><td>Type of inventory to collect (<code>all</code>, <code>kubernetes</code>, <code>openshift</code>, <code>aws</code>, <code>azure</code>, <code>gcp</code>, <code>terraform</code>, <code>vault</code>, <code>docker</code>, <code>vsphere</code>, <code>proxmox</code>, <code>hyperv</code>, <code>nutanix</code>, <code>github</code>, <code>azuredevops</code>, <code>jira</code>, <code>confluence</code>)</td><td><code>--inventory aws</code></td></tr>
                 <tr><td><code>--browser</code></td><td>Open the web interface (can be used alone to import data)</td><td><code>--browser</code></td></tr>
                 <tr><td><code>--snapshots</code></td><td>Collect snapshots from all available platforms</td><td><code>--snapshots</code></td></tr>
                 <tr><td><code>--mcp</code></td><td>Start the MCP (Model Context Protocol) server</td><td><code>--mcp</code></td></tr>
@@ -130,6 +135,7 @@
                 <tr><td><code>--docker-host</code></td><td>Docker host connection</td><td><code>--docker-host unix:///var/run/docker.sock</code></td></tr>
                 <tr><td><code>--scenario-csv</code></td><td>Export a Veeam Scenario Builder CSV (single provider: file; <code>--inventory all</code>: directory)</td><td><code>--scenario-csv out.csv</code></td></tr>
                 <tr><td><code>--scenario-group</code></td><td>Group all workloads into one summary row per sheet in the CSV export</td><td><code>--scenario-group</code></td></tr>
+                <tr><td><code>--mask</code></td><td>Mask sensitive data in exports (<code>--output</code>, stdout, <code>--scenario-csv</code>) with consistent pseudonyms: any of <code>names</code>, <code>network</code>, <code>ids</code>, <code>people</code>, or <code>all</code></td><td><code>--mask names,ids</code></td></tr>
                 <tr><td><code>--help</code></td><td>Show all flags</td><td><code>--help</code></td></tr>
             </tbody>
         </table>
@@ -201,6 +207,78 @@
             </tbody>
         </table>
 
+        <h4>GitHub</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--github-target</code></td><td>Organization login, user login, or <code>owner/repo</code></td><td><code>--github-target my-org</code></td></tr>
+                <tr><td><code>--github-token</code></td><td>Personal Access Token (optional; without one, collection is public-only and limited to 60 requests/hour)</td><td><code>--github-token ghp_...</code></td></tr>
+                <tr><td><code>--github-base-url</code></td><td>GitHub Enterprise Server API base URL; omit for github.com</td><td><code>--github-base-url https://ghe.example.com/api/v3/</code></td></tr>
+                <tr><td><code>--github-include-members</code></td><td>Also collect organization members and teams (needs a token and an org target)</td><td><code>--github-include-members</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Azure DevOps</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--ado-org</code></td><td>Organization name or full URL</td><td><code>--ado-org contoso</code></td></tr>
+                <tr><td><code>--ado-token</code></td><td>Personal Access Token (optional; falls back to <code>AZURE_DEVOPS_EXT_PAT</code> / <code>AZDO_TOKEN</code> / <code>AZDO_PAT</code>, then the Azure CLI login)</td><td><code>--ado-token ******</code></td></tr>
+                <tr><td><code>--ado-project</code></td><td>Limit collection to one project (name or ID); omit for every project</td><td><code>--ado-project Web</code></td></tr>
+                <tr><td><code>--ado-include-cicd</code></td><td>Pipelines, release definitions, service connections, variable groups, agent pools (default on)</td><td><code>--ado-include-cicd=false</code></td></tr>
+                <tr><td><code>--ado-include-access</code></td><td>Users with licenses, groups, teams with members (default on)</td><td><code>--ado-include-access=false</code></td></tr>
+                <tr><td><code>--ado-include-boards</code></td><td>Work-item counts by type/state, shared queries, area/iteration paths (default on)</td><td><code>--ado-include-boards=false</code></td></tr>
+                <tr><td><code>--ado-include-artifacts</code></td><td>Feeds, package counts by protocol, upstream sources (default on)</td><td><code>--ado-include-artifacts=false</code></td></tr>
+                <tr><td><code>--ado-include-governance</code></td><td>Branch policies, wikis, dashboards, test plans (default on)</td><td><code>--ado-include-governance=false</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Atlassian Jira Cloud</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--jira-site</code></td><td>Jira Cloud site (falls back to <code>JIRA_SITE</code> / <code>ATLASSIAN_SITE</code>)</td><td><code>--jira-site acme.atlassian.net</code></td></tr>
+                <tr><td><code>--jira-email</code></td><td>Atlassian account email (falls back to <code>JIRA_EMAIL</code> / <code>ATLASSIAN_EMAIL</code>)</td><td><code>--jira-email you@example.com</code></td></tr>
+                <tr><td><code>--jira-token</code></td><td>API token, classic or scoped (prefer <code>JIRA_API_TOKEN</code> / <code>ATLASSIAN_API_TOKEN</code>; prompted if missing)</td><td><code>--jira-token ******</code></td></tr>
+                <tr><td><code>--jira-projects</code></td><td>Limit to these project keys (comma-separated); omit for every project</td><td><code>--jira-projects ENG,OPS</code></td></tr>
+                <tr><td><code>--jira-include-boards</code></td><td>Boards and sprints (default on)</td><td><code>--jira-include-boards=false</code></td></tr>
+                <tr><td><code>--jira-include-config</code></td><td>Workflows, schemes, custom fields, screens, filters, dashboards, components, versions (default on)</td><td><code>--jira-include-config=false</code></td></tr>
+                <tr><td><code>--jira-include-users</code></td><td>Users and groups (default on)</td><td><code>--jira-include-users=false</code></td></tr>
+                <tr><td><code>--jira-include-jsm</code></td><td>Jira Service Management: service desks, queues, request types, organizations (default on)</td><td><code>--jira-include-jsm=false</code></td></tr>
+                <tr><td><code>--jira-include-audit</code></td><td>Audit log summary, last 30 days; needs a Jira administrator (default on)</td><td><code>--jira-include-audit=false</code></td></tr>
+                <tr><td><code>--jira-scan-content</code></td><td>Read issues to count comments, links, worklogs and attachment size (default on)</td><td><code>--jira-scan-content=false</code></td></tr>
+                <tr><td><code>--jira-max-scan-issues</code></td><td>Site-wide budget for the content scan (default 20000); larger projects are sampled and extrapolated</td><td><code>--jira-max-scan-issues 50000</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Atlassian Confluence Cloud</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--confluence-site</code></td><td>Confluence Cloud site (falls back to <code>CONFLUENCE_SITE</code> / <code>ATLASSIAN_SITE</code>)</td><td><code>--confluence-site acme.atlassian.net</code></td></tr>
+                <tr><td><code>--confluence-email</code></td><td>Atlassian account email (falls back to <code>CONFLUENCE_EMAIL</code> / <code>ATLASSIAN_EMAIL</code>)</td><td><code>--confluence-email you@example.com</code></td></tr>
+                <tr><td><code>--confluence-token</code></td><td>API token, classic or scoped (prefer <code>CONFLUENCE_API_TOKEN</code> / <code>ATLASSIAN_API_TOKEN</code>; prompted if missing)</td><td><code>--confluence-token ******</code></td></tr>
+                <tr><td><code>--confluence-spaces</code></td><td>Limit to these space keys (comma-separated); omit for every space</td><td><code>--confluence-spaces ENG,HR</code></td></tr>
+                <tr><td><code>--confluence-include-personal</code></td><td>Per-space detail for personal spaces too; they are always counted in site totals (default off)</td><td><code>--confluence-include-personal</code></td></tr>
+                <tr><td><code>--confluence-include-permissions</code></td><td>Space permissions and a sample of page restrictions (default on)</td><td><code>--confluence-include-permissions=false</code></td></tr>
+                <tr><td><code>--confluence-include-labels</code></td><td>Labels per space and site-wide (default on)</td><td><code>--confluence-include-labels=false</code></td></tr>
+                <tr><td><code>--confluence-include-users</code></td><td>Users and groups (default on)</td><td><code>--confluence-include-users=false</code></td></tr>
+                <tr><td><code>--confluence-include-audit</code></td><td>Audit log summary, last 30 days; needs a Confluence administrator (default on)</td><td><code>--confluence-include-audit=false</code></td></tr>
+                <tr><td><code>--confluence-scan-content</code></td><td>Read pages to total versions, list macros used and total attachment size (default on)</td><td><code>--confluence-scan-content=false</code></td></tr>
+                <tr><td><code>--confluence-max-scan-pages</code></td><td>Budget of pages and blog posts read by the content scan (default 10000); larger spaces are sampled and extrapolated</td><td><code>--confluence-max-scan-pages 20000</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Inventory history (PostgreSQL, optional)</h4>
+        <p>Setting a database host (or <code>KOLLECT_DATABASE_URL</code>) saves each CLI collection as a run. Without one, Kollect behaves exactly as before.</p>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--db-host</code></td><td>PostgreSQL host; enables saving each collection</td><td><code>--db-host localhost</code></td></tr>
+                <tr><td><code>--db-port</code></td><td>Port (default 5432)</td><td><code>--db-port 5433</code></td></tr>
+                <tr><td><code>--db-name</code></td><td>Database (default <code>kollect</code>)</td><td><code>--db-name kollect</code></td></tr>
+                <tr><td><code>--db-user</code></td><td>User (default <code>kollect</code>)</td><td><code>--db-user kollect</code></td></tr>
+                <tr><td><code>--db-password</code></td><td>Password (prefer <code>KOLLECT_DB_PASSWORD</code> or <code>~/.pgpass</code>; prompted if needed)</td><td><code>--db-password ******</code></td></tr>
+                <tr><td><code>--db-sslmode</code></td><td><code>disable</code>, <code>prefer</code> (default), <code>require</code>, <code>verify-ca</code>, <code>verify-full</code></td><td><code>--db-sslmode require</code></td></tr>
+                <tr><td><code>--db-label</code></td><td>Optional note stored with this run</td><td><code>--db-label "customer-x baseline"</code></td></tr>
+            </tbody>
+        </table>
+
         <h2>Environment variables</h2>
         <p>Most connection flags can also be provided as environment variables — the preferred way to keep secrets off the command line. An explicit flag always wins over its environment variable.</p>
 
@@ -235,8 +313,58 @@ export NUTANIX_USERNAME="admin"
 export NUTANIX_PASSWORD="******"
 export NUTANIX_INSECURE="true"</code></pre></div>
 
+        <h3>GitHub</h3>
+        <div class="code-block"><pre><code>export GITHUB_TOKEN="ghp_..."
+export GITHUB_TARGET="my-org"
+# GitHub Enterprise Server only
+export GITHUB_BASE_URL="https://ghe.example.com/api/v3/"</code></pre></div>
+        <p>In the web UI, "use a token on this machine" checks <code>GH_TOKEN</code>, <code>GITHUB_TOKEN</code>, the <code>gh</code> CLI and the git credential helper, and only sends them to github.com. For GitHub Enterprise Server it uses <code>GH_ENTERPRISE_TOKEN</code> / <code>GITHUB_ENTERPRISE_TOKEN</code> or <code>gh auth login --hostname &lt;host&gt;</code>.</p>
+
+        <h3>Azure DevOps</h3>
+        <div class="code-block"><pre><code>export AZDO_ORG="contoso"
+# or AZDO_PAT / AZURE_DEVOPS_EXT_PAT, or just run az login
+export AZDO_TOKEN="******"
+export AZDO_PROJECT="Web"      # optional</code></pre></div>
+
+        <h3>Atlassian Jira &amp; Confluence</h3>
+        <div class="code-block"><pre><code># One shared credential for both products
+export ATLASSIAN_SITE="acme.atlassian.net"
+export ATLASSIAN_EMAIL="you@example.com"
+export ATLASSIAN_API_TOKEN="******"
+
+# Optional per-product overrides (e.g. one scoped token per product)
+export JIRA_API_TOKEN="******"         # also JIRA_SITE / JIRA_EMAIL
+# also CONFLUENCE_SITE / CONFLUENCE_EMAIL
+export CONFLUENCE_API_TOKEN="******"</code></pre></div>
+
+        <h3>Inventory history (PostgreSQL)</h3>
+        <div class="code-block"><pre><code>export KOLLECT_DB_HOST="localhost"
+export KOLLECT_DB_PORT="5432"
+export KOLLECT_DB_NAME="kollect"
+export KOLLECT_DB_USER="kollect"
+export KOLLECT_DB_PASSWORD="******"
+export KOLLECT_DB_SSLMODE="require"
+
+# or a single connection string (used when --db-host is not set)
+export KOLLECT_DATABASE_URL="postgres://kollect:******@db:5432/kollect"</code></pre></div>
+
+        <h3>Server &amp; export settings</h3>
+        <table class="flag-table">
+            <thead>
+                <tr><th>Variable</th><th>Default</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>KOLLECT_BIND</code></td><td><code>127.0.0.1</code> (binary), <code>0.0.0.0</code> (container)</td><td>Interface the web/API server listens on</td></tr>
+                <tr><td><code>KOLLECT_PORT</code></td><td><code>8080</code></td><td>Web/API port (same as <code>--port</code>)</td></tr>
+                <tr><td><code>KOLLECT_ALLOWED_HOSTS</code></td><td><em>(empty)</em></td><td>Extra hostnames the browser may use, comma-separated. <code>localhost</code>, <code>*.localhost</code> and IPs always work; anything else is refused to block DNS rebinding. <code>*</code> turns the check off</td></tr>
+                <tr><td><code>KOLLECT_ALLOW_KUBECONFIG_EXEC</code></td><td><code>false</code></td><td>When not bound to loopback, uploaded kubeconfigs that use <code>exec</code>/<code>auth-provider</code> plugins are refused. Set <code>true</code> to allow them</td></tr>
+                <tr><td><code>KOLLECT_MAX_IMPORT_MB</code></td><td><code>512</code></td><td>Maximum size of an imported inventory JSON</td></tr>
+                <tr><td><code>KOLLECT_MASK_KEY</code></td><td><em>(random per run)</em></td><td>Fixed key so masked pseudonyms stay the same across runs</td></tr>
+            </tbody>
+        </table>
+
         <h2>Web server &amp; port</h2>
-        <p>The web/API server listens on <strong>port 8080</strong> by default and binds to loopback only (<code>127.0.0.1</code>) since the API is unauthenticated. Change the port with <code>--port</code> or the <code>KOLLECT_PORT</code> environment variable — handy for running a terminal instance and an MCP instance side by side.</p>
+        <p>The web/API server listens on <strong>port 8080</strong> by default and binds to loopback only (<code>127.0.0.1</code>) since the API is unauthenticated. <code>KOLLECT_BIND</code> overrides the bind address (the container image uses <code>0.0.0.0</code> so a published port works). Change the port with <code>--port</code> or the <code>KOLLECT_PORT</code> environment variable — handy for running a terminal instance and an MCP instance side by side.</p>
         <div class="code-block"><pre><code># Run on a different port
 ./kollect --browser --port 9090
 # Web interface: http://localhost:9090</code></pre></div>
@@ -249,6 +377,9 @@ export NUTANIX_INSECURE="true"</code></pre></div>
                 <li><strong>GCP:</strong> gcloud application-default credentials and service accounts</li>
                 <li><strong>Kubernetes / OpenShift:</strong> kubeconfig (<code>~/.kube/config</code>)</li>
                 <li><strong>Docker:</strong> the local Docker daemon socket</li>
+                <li><strong>GitHub:</strong> <code>--github-token</code> / <code>GITHUB_TOKEN</code>, or none for public data</li>
+                <li><strong>Azure DevOps:</strong> a PAT, or the Azure CLI login (<code>az login</code>)</li>
+                <li><strong>Jira / Confluence:</strong> site, account email and an API token (classic or scoped)</li>
             </ul>
         </div>
 
@@ -279,6 +410,33 @@ export VSPHERE_PASSWORD="******"
 
         <h3>Save data to a file</h3>
         <div class="code-block"><pre><code>./kollect --inventory all --output infrastructure-audit.json</code></pre></div>
+
+        <h3>Masked export</h3>
+        <div class="code-block"><pre><code># Replace names, IPs, IDs and people with consistent pseudonyms;
+# sizing data is kept
+./kollect --inventory vsphere --mask all --output vsphere-masked.json
+
+# Mask only names and IDs in a Scenario Builder CSV
+./kollect --inventory aws --mask names,ids --scenario-csv AWS.csv</code></pre></div>
+        <p>Masking only affects exports, never what is shown on screen. Set <code>KOLLECT_MASK_KEY</code> to keep the same pseudonyms across runs.</p>
+
+        <h3>Save runs to PostgreSQL history</h3>
+        <div class="code-block"><pre><code>export KOLLECT_DB_HOST=localhost
+export KOLLECT_DB_USER=kollect
+export KOLLECT_DB_PASSWORD=...
+./kollect --inventory vsphere --db-label "customer-x baseline"</code></pre></div>
+        <p>Each collection is stored as a run (one JSONB document per platform). Kollect creates the database if the login has <code>CREATEDB</code>. If the database cannot be reached, Kollect prints a warning and the collection still completes. In the web UI, the PostgreSQL button saves the current inventory and lists, opens or deletes stored runs.</p>
+
+        <h3>GitHub, Azure DevOps and Atlassian</h3>
+        <div class="code-block"><pre><code># Public GitHub org (unauthenticated, 60 requests/hour)
+./kollect --inventory github --github-target kubernetes
+
+# Azure DevOps, one project, using your az login
+./kollect --inventory azuredevops --ado-org contoso --ado-project Web
+
+# Jira and Confluence with ATLASSIAN_* set
+./kollect --inventory jira --jira-projects ENG,OPS
+./kollect --inventory confluence --confluence-spaces ENG,HR</code></pre></div>
 
         <div class="warning">
             <h4>🔒 Security best practices</h4>
