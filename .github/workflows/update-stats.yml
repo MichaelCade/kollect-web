@@ -1,0 +1,47 @@
+name: Update download stats
+
+# Regenerates stats.json from the GitHub Releases API and commits it, so the
+# stats page reads a static file instead of calling the API in the browser.
+# Runs authenticated (GITHUB_TOKEN => far above the 60/hour anonymous limit),
+# which is why the published page can no longer hit that rate limit.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'       # daily at 06:00 UTC
+  workflow_dispatch: {}        # adds a manual "Run workflow" button
+  release:
+    types: [published, edited, deleted]   # refresh right after a release changes
+
+permissions:
+  contents: write              # needed to commit stats.json back
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch release stats
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s --fail \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+            | jq '[.[] | {release: .tag_name, date: .published_at, assets: [.assets[] | {name: .name, downloads: .download_count}]}]' \
+            > stats.json
+          echo "Releases written: $(jq length stats.json)"
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git diff --staged --quiet || git commit -m "chore: refresh download stats"
+          git push
