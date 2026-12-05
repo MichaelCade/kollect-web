@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kollect - Multi-Cloud & Infrastructure Discovery Tool</title>
-    <meta name="description" content="Kollect discovers and inventories your infrastructure across AWS, Azure, GCP, Kubernetes, OpenShift, Docker, VMware vSphere, Hyper-V, Proxmox, Nutanix, Terraform, Vault, Databricks, Snowflake and more — with cost analysis, snapshot hunting and a built-in MCP server for AI-powered analysis.">
+    <meta name="description" content="Kollect inventories AWS, Azure, GCP, Kubernetes, OpenShift, Docker, VMware vSphere, Hyper-V, Proxmox, Nutanix, Terraform, Vault, GitHub, Azure DevOps, Jira and Confluence — with snapshot hunting, cost estimates, a topology mapper, masked exports, PostgreSQL history and a built-in MCP server for AI-powered analysis.">
     <script>
         // Pre-paint theme: use the saved choice, else follow the OS preference.
         (function () {
@@ -85,7 +85,8 @@
                                 <div class="mini-buttons">
                                     <span class="mini-btn" title="Kubernetes"><img src="assets/kubernetes.svg" alt="Kubernetes"></span>
                                     <span class="mini-btn" title="Red Hat OpenShift"><img src="assets/openshift.png" alt="OpenShift"></span>
-                                    <span class="mini-btn" title="Docker"><img src="assets/docker.png" alt="Docker"></span>
+                                    <span class="mini-btn soon" title="SUSE Rancher (coming soon)"><img class="logo-mono" src="assets/rancher.svg" alt="Rancher"></span>
+                                    <span class="mini-btn" title="Docker"><img src="assets/docker.svg" alt="Docker"></span>
                                 </div>
                             </div>
                             <div class="mini-lane">
@@ -93,6 +94,8 @@
                                 <div class="mini-buttons">
                                     <span class="mini-btn soon" title="Databricks (coming soon)"><img class="logo-mono" src="assets/databricks.png" alt="Databricks"></span>
                                     <span class="mini-btn soon" title="Snowflake (coming soon)"><img class="logo-mono" src="assets/snowflake.png" alt="Snowflake"></span>
+                                    <span class="mini-btn soon" title="Microsoft Fabric (coming soon)"><img class="logo-shaded" src="assets/fabric.png" alt="Microsoft Fabric"></span>
+                                    <span class="mini-btn soon" title="Microsoft Power Platform (coming soon)"><img class="logo-mono" src="assets/power.png" alt="Power Platform"></span>
                                 </div>
                             </div>
                             <div class="mini-lane">
@@ -101,10 +104,11 @@
                                     <span class="mini-btn" title="HashiCorp Terraform"><img src="assets/terraform.svg" alt="Terraform"></span>
                                     <span class="mini-btn" title="HashiCorp Vault"><img src="assets/vault.png" alt="Vault"></span>
                                     <span class="mini-btn" title="GitHub"><img src="assets/github.png" alt="GitHub"></span>
+                                    <span class="mini-btn soon" title="GitLab (coming soon)"><img class="logo-mono" src="assets/gitlab.png" alt="GitLab"></span>
                                     <span class="mini-btn" title="Azure DevOps"><img src="assets/azure-devops.png" alt="Azure DevOps"></span>
+                                    <span class="mini-btn soon" title="Atlassian Bitbucket Cloud (coming soon)"><img class="logo-mono" src="assets/bitbucket.svg" alt="Bitbucket"></span>
                                     <span class="mini-btn" title="Atlassian Jira"><img src="assets/jira.png" alt="Jira"></span>
                                     <span class="mini-btn" title="Atlassian Confluence"><img src="assets/confluence.png" alt="Confluence"></span>
-                                    <span class="mini-btn soon" title="Microsoft Power Platform (coming soon)"><img class="logo-mono" src="assets/power.png" alt="Power Platform"></span>
                                 </div>
                             </div>
                             <div class="mini-lane">
@@ -137,7 +141,7 @@
         <section id="platforms" class="features">
             <div class="container">
                 <h2>Platform Coverage</h2>
-                <p class="section-note">Kollect groups integrations the way the app does — Public Cloud, Cloud-Native, Data Clouds, DevOps, and Virtualization. Everything below is available today; dashed badges are on the roadmap.</p>
+                <p class="section-note">Kollect groups integrations the way the app does — Public Cloud, Cloud-Native, Data Clouds, DevOps, and Virtualization. Everything below is available today, except badges marked <span class="soon-tag soon-tag-inline">SOON</span>, which are on the roadmap.</p>
                 <div class="platform-lanes">
                     <div class="platform-lane">
                         <div class="platform-lane-head">
@@ -151,9 +155,9 @@
                             <span class="platform-badge soon"><img src="assets/oracle.png" alt="Oracle Cloud" class="badge-logo"> Oracle <span class="soon-tag">SOON</span></span>
                         </div>
                         <ul class="lane-list">
-                            <li>AWS - EC2, S3, RDS, DynamoDB, VPCs, EBS</li>
-                            <li>Microsoft Azure - VMs, Storage, VNets, SQL, CosmosDB</li>
-                            <li>Google Cloud - Compute, Buckets, Cloud SQL, disks</li>
+                            <li>AWS - around 35 services across every region: EC2, EBS, S3, RDS/Aurora, DynamoDB, EFS, FSx, EKS/ECS, Lambda, networking, IAM, Backup vaults, snapshots and AMIs</li>
+                            <li>Microsoft Azure - VMs, scale sets, AKS, disks, storage accounts and file shares, VNets, SQL servers and databases, CosmosDB, App Services, Key Vaults and snapshots</li>
+                            <li>Google Cloud - Compute, GKE, Cloud Run, Functions, disks, buckets, Filestore, Cloud SQL, BigQuery, Pub/Sub, VPCs and snapshots</li>
                         </ul>
                     </div>
                     <div class="platform-lane">
@@ -164,12 +168,13 @@
                         <div class="platform-badges">
                             <span class="platform-badge kubernetes"><img src="assets/kubernetes.svg" alt="Kubernetes" class="badge-logo"> Kubernetes</span>
                             <span class="platform-badge" style="background: linear-gradient(135deg, #EE0000, #A30000);"><img src="assets/openshift.png" alt="OpenShift" class="badge-logo"> OpenShift</span>
-                            <span class="platform-badge docker"><img src="assets/docker.png" alt="Docker" class="badge-logo"> Docker</span>
+                            <span class="platform-badge docker"><img src="assets/docker.svg" alt="Docker" class="badge-logo"> Docker</span>
+                            <span class="platform-badge soon"><img src="assets/rancher.svg" alt="Rancher" class="badge-logo"> Rancher <span class="soon-tag">SOON</span></span>
                         </div>
                         <ul class="lane-list">
-                            <li>Kubernetes - Nodes, namespaces, pods, deployments, services, PVs and KubeVirt VMs</li>
-                            <li>Red Hat OpenShift - Clusters, Operators, VMs</li>
-                            <li>Docker containers, images, volumes, networks</li>
+                            <li>Kubernetes - nodes, workloads, services, ingress, network policies, storage (PV/PVC/StorageClass), volume snapshots, CRDs and KubeVirt VMs</li>
+                            <li>Red Hat OpenShift - everything above plus projects, routes, build and image configs, SCCs, operators, machine sets and OpenShift Virtualization VMs</li>
+                            <li>Docker - containers, images, volumes and networks, locally or on a remote host</li>
                         </ul>
                     </div>
                     <div class="platform-lane">
@@ -180,10 +185,14 @@
                         <div class="platform-badges">
                             <span class="platform-badge soon"><img src="assets/databricks.png" alt="Databricks" class="badge-logo"> Databricks <span class="soon-tag">SOON</span></span>
                             <span class="platform-badge soon"><img src="assets/snowflake.png" alt="Snowflake" class="badge-logo"> Snowflake <span class="soon-tag">SOON</span></span>
+                            <span class="platform-badge soon"><img src="assets/fabric.png" alt="Microsoft Fabric" class="badge-logo logo-shaded"> Fabric <span class="soon-tag">SOON</span></span>
+                            <span class="platform-badge soon"><img src="assets/power.png" alt="Power Platform" class="badge-logo"> Power Platform <span class="soon-tag">SOON</span></span>
                         </div>
                         <ul class="lane-list">
-                            <li>Databricks - Workspaces, clusters, jobs, SQL warehouses and Unity Catalog</li>
-                            <li>Snowflake - Databases, schemas, tables, warehouses, users and roles</li>
+                            <li>Databricks - workspaces, clusters, jobs, SQL warehouses and Unity Catalog (planned)</li>
+                            <li>Snowflake - databases, schemas, tables and storage, warehouses, users and roles (planned)</li>
+                            <li>Microsoft Fabric - workspaces, capacities, lakehouses, warehouses and OneLake storage (planned)</li>
+                            <li>Microsoft Power Platform - environments, Dataverse capacity, apps and flows (planned)</li>
                         </ul>
                     </div>
                     <div class="platform-lane">
@@ -195,17 +204,19 @@
                             <span class="platform-badge terraform"><img src="assets/terraform.svg" alt="Terraform" class="badge-logo"> Terraform</span>
                             <span class="platform-badge vault"><img src="assets/vault.png" alt="Vault" class="badge-logo"> Vault</span>
                             <span class="platform-badge github"><img src="assets/github.png" alt="GitHub" class="badge-logo"> GitHub</span>
+                            <span class="platform-badge soon"><img src="assets/gitlab.png" alt="GitLab" class="badge-logo"> GitLab <span class="soon-tag">SOON</span></span>
                             <span class="platform-badge azure-devops"><img src="assets/azure-devops.png" alt="Azure DevOps" class="badge-logo"> Azure DevOps</span>
+                            <span class="platform-badge soon"><img src="assets/bitbucket.svg" alt="Bitbucket" class="badge-logo"> Bitbucket <span class="soon-tag">SOON</span></span>
                             <span class="platform-badge atlassian"><img src="assets/jira.png" alt="Jira" class="badge-logo"> Jira</span>
                             <span class="platform-badge atlassian"><img src="assets/confluence.png" alt="Confluence" class="badge-logo"> Confluence</span>
-                            <span class="platform-badge soon"><img src="assets/power.png" alt="Power Platform" class="badge-logo"> Power Platform <span class="soon-tag">SOON</span></span>
                         </div>
                         <ul class="lane-list">
-                            <li>Terraform state analysis (local, S3, Azure Blob, GCS)</li>
-                            <li>HashiCorp Vault secrets engines, auth methods and policies</li>
+                            <li>Terraform state analysis (local, upload, S3, Azure Blob, GCS), with sensitive outputs redacted</li>
+                            <li>HashiCorp Vault server, replication, auth methods, secrets engines, policies, namespaces and audit devices</li>
                             <li>GitHub repositories, branches, releases and languages, with org members, teams and collaborators</li>
                             <li>Azure DevOps projects, repos and pipelines, with boards, artifact feeds and governance policies</li>
-                            <li>Atlassian Jira projects and issues, and Confluence spaces and pages</li>
+                            <li>Atlassian Jira Cloud - projects, issues, boards, sprints, workflows, schemes, Jira Service Management and the audit log</li>
+                            <li>Atlassian Confluence Cloud - spaces, pages and versions, attachments, macros, labels, permissions, whiteboards and databases</li>
                         </ul>
                     </div>
                     <div class="platform-lane">
@@ -223,10 +234,10 @@
                             <span class="platform-badge soon"><img src="assets/openstack.png" alt="OpenStack" class="badge-logo"> OpenStack <span class="soon-tag">SOON</span></span>
                         </div>
                         <ul class="lane-list">
-                            <li>VMware vSphere with live performance metrics</li>
-                            <li>Microsoft Hyper-V (standalone and failover clusters)</li>
-                            <li>Proxmox VE</li>
-                            <li>Nutanix AHV</li>
+                            <li>VMware vSphere - VMs, hosts, clusters, datacenters, datastores, networks, snapshot trees, tags and live performance metrics</li>
+                            <li>Microsoft Hyper-V - standalone hosts and failover clusters over WS-Man (NTLM or Kerberos), with checkpoints</li>
+                            <li>Proxmox VE - nodes, QEMU VMs, LXC containers, storage, pools, snapshots and tags</li>
+                            <li>Nutanix AHV - clusters, hosts, VMs, storage containers, volume groups, protection domains and snapshots</li>
                         </ul>
                     </div>
                 </div>
@@ -244,7 +255,7 @@
                         <div class="platform-badges">
                             <span class="platform-badge snapshots"><i class="fas fa-search"></i> Cross-platform</span>
                         </div>
-                        <p>Find snapshots and orphaned backups across Kubernetes, the public clouds (AWS, Azure, GCP) and hypervisors (vSphere, Nutanix) with a single <code>--snapshots</code> run.</p>
+                        <p>Find snapshots across Kubernetes, the public clouds (AWS, Azure, GCP) and hypervisors (vSphere, Hyper-V, Proxmox, Nutanix), each with an age and risk rating, from a single <code>--snapshots</code> run.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
@@ -252,7 +263,7 @@
                         <div class="platform-badges">
                             <span class="platform-badge cost"><i class="fas fa-dollar-sign"></i> AWS · Azure · GCP</span>
                         </div>
-                        <p>Real-time cost analysis for cloud resources and snapshots, so you can spot spend and reclaim storage.</p>
+                        <p>Cost estimates for cloud resources and snapshots from public price lists, so you can spot likely spend and storage worth reclaiming. Estimates, not billed spend.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon"><i class="fas fa-map"></i></div>
@@ -260,7 +271,7 @@
                         <div class="platform-badges">
                             <span class="platform-badge mapper"><i class="fas fa-project-diagram"></i> Experimental</span>
                         </div>
-                        <p>Visualize how discovered platforms and resources connect across your infrastructure.</p>
+                        <p>An interactive topology graph of whatever inventory is loaded, with blast-radius highlighting and PNG export. It shows relationships taken from inventory fields, not observed traffic.</p>
                     </div>
                     <div class="feature-card">
                         <div class="feature-icon"><i class="fas fa-robot"></i></div>
@@ -285,6 +296,30 @@
                             <span class="platform-badge postgres"><img src="assets/postgres.png" alt="" class="badge-logo"> PostgreSQL</span>
                         </div>
                         <p>Send your platform inventories to a PostgreSQL database (<code>KOLLECT_DATABASE_URL</code>) to store each run and reopen it later from the database. This lays the groundwork for comparing runs and drift detection.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-user-secret"></i></div>
+                        <h3>Masked Exports</h3>
+                        <div class="platform-badges">
+                            <span class="platform-badge mask"><i class="fas fa-mask"></i> Share safely</span>
+                        </div>
+                        <p>Replace names, network details, IDs and people with consistent pseudonyms (<code>--mask</code>) so exports can be shared. Sizing data is never masked, so Scenario Builder still works.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fab fa-docker"></i></div>
+                        <h3>Container Image</h3>
+                        <div class="platform-badges">
+                            <span class="platform-badge docker"><i class="fas fa-microchip"></i> amd64 · arm64</span>
+                        </div>
+                        <p>Run the web interface from <code>ghcr.io/michaelcade/kollect</code> on any Linux host, including Apple Silicon and Graviton, and enter platform credentials in the browser.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Read-only and Local</h3>
+                        <div class="platform-badges">
+                            <span class="platform-badge security"><i class="fas fa-lock"></i> Secure by default</span>
+                        </div>
+                        <p>Kollect only reads inventory metadata, never stores credentials, and binds to localhost by default. Your data stays in memory, in your exports, or in your own PostgreSQL.</p>
                     </div>
                 </div>
             </div>
@@ -344,7 +379,7 @@ Invoke-WebRequest -Uri "https://github.com/MichaelCade/kollect-web/releases/late
                         </div>
                         <div class="tab-pane" id="docker">
                             <pre><code># Pull and run (multi-arch: works on amd64 and arm64)
-docker run --rm -p 8080:8080 ghcr.io/michaelcade/kollect:latest
+docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest
 
 # Then open http://localhost:8080 and connect to your platforms in the browser.
 # The container does NOT use your host's CLI credentials — enter them in the web
@@ -352,7 +387,7 @@ docker run --rm -p 8080:8080 ghcr.io/michaelcade/kollect:latest
 # host/username/password) when you connect.
 
 # Optional: inventory the host's own Docker (grants root-equivalent host access)
-docker run --rm -p 8080:8080 \
+docker run --rm -p 127.0.0.1:8080:8080 \
   -v /var/run/docker.sock:/var/run/docker.sock \
   ghcr.io/michaelcade/kollect:latest</code></pre>
                         </div>

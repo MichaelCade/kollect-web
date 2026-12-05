@@ -339,6 +339,16 @@ body {
     filter: brightness(0) invert(1);
 }
 
+/* Greyscale logo that keeps its shading (Fabric): deepened on light tiles,
+   lifted towards white on dark ones. */
+.mini-btn img.logo-shaded {
+    filter: grayscale(1) brightness(0.55) contrast(1.2);
+}
+
+:root[data-theme="dark"] .mini-btn img.logo-shaded {
+    filter: grayscale(1) brightness(2.6) contrast(0.8);
+}
+
 .mini-btn.soon {
     opacity: 0.4;
 }
@@ -816,6 +826,19 @@ body {
     background: linear-gradient(135deg, #00b336, #007a24);
 }
 
+.platform-badge.security {
+    background: linear-gradient(135deg, #0f766e, #115e59);
+}
+
+.platform-badge.mask {
+    background: linear-gradient(135deg, #475569, #1e293b);
+}
+
+/* Lift the shaded greyscale Fabric logo to near-white on the slate badge. */
+.badge-logo.logo-shaded {
+    filter: grayscale(1) brightness(2.6) contrast(0.8);
+}
+
 .platform-badge.postgres {
     background: linear-gradient(135deg, #336791, #234a6b);
 }
@@ -843,6 +866,12 @@ body {
     padding: 0.05rem 0.3rem;
     border-radius: 0.4rem;
     background: rgba(255, 255, 255, 0.25);
+}
+
+/* The SOON tag quoted in running text, on a light or dark page rather than a badge. */
+.soon-tag-inline {
+    background: #64748b;
+    color: #fff;
 }
 
 /* Capability card for a not-yet-shipped feature: mute the icon so the

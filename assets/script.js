@@ -100,8 +100,8 @@ function showFallbackRelease() {
     
     releaseInfo.innerHTML = `
         <div class="release-header">
-            <h3>Latest Release: 0.1.18</h3>
-            <p class="release-date">Released on August 24, 2026</p>
+            <h3>Latest Release: 0.1.26</h3>
+            <p class="release-date">Released on December 1, 2026</p>
             <p class="api-note"><i class="fas fa-info-circle"></i> Showing cached release info (the GitHub API may be rate-limited). Visit the <a href="https://github.com/MichaelCade/kollect-web/releases" target="_blank">releases page</a> for the most current version.</p>
         </div>
         <div class="release-notes">
@@ -113,17 +113,17 @@ function showFallbackRelease() {
     // Known assets for the current release, shown only when the live GitHub
     // API call fails (e.g. anonymous rate limit). Keep in sync with the latest
     // release; the live fetch above is the primary source of truth.
-    const fallbackVersion = '0.1.18';
+    const fallbackVersion = '0.1.26';
     const base = `https://github.com/MichaelCade/kollect-web/releases/download/${fallbackVersion}`;
     const fallbackAssets = [
-        { name: 'kollect-darwin-amd64', size: 154992400, browser_download_url: `${base}/kollect-darwin-amd64` },
-        { name: 'kollect-darwin-arm64', size: 147069042, browser_download_url: `${base}/kollect-darwin-arm64` },
-        { name: 'kollect-linux-386', size: 140373755, browser_download_url: `${base}/kollect-linux-386` },
-        { name: 'kollect-linux-amd64', size: 149547181, browser_download_url: `${base}/kollect-linux-amd64` },
-        { name: 'kollect-linux-arm64', size: 140215715, browser_download_url: `${base}/kollect-linux-arm64` },
-        { name: 'kollect-windows-386.exe', size: 143626752, browser_download_url: `${base}/kollect-windows-386.exe` },
-        { name: 'kollect-windows-amd64.exe', size: 151039488, browser_download_url: `${base}/kollect-windows-amd64.exe` },
-        { name: 'kollect-windows-arm64.exe', size: 140506624, browser_download_url: `${base}/kollect-windows-arm64.exe` }
+        { name: 'kollect-darwin-amd64', size: 168820736, browser_download_url: `${base}/kollect-darwin-amd64` },
+        { name: 'kollect-darwin-arm64', size: 160432128, browser_download_url: `${base}/kollect-darwin-arm64` },
+        { name: 'kollect-linux-386', size: 153092096, browser_download_url: `${base}/kollect-linux-386` },
+        { name: 'kollect-linux-amd64', size: 162529280, browser_download_url: `${base}/kollect-linux-amd64` },
+        { name: 'kollect-linux-arm64', size: 153092096, browser_download_url: `${base}/kollect-linux-arm64` },
+        { name: 'kollect-windows-386.exe', size: 156237824, browser_download_url: `${base}/kollect-windows-386.exe` },
+        { name: 'kollect-windows-amd64.exe', size: 164626432, browser_download_url: `${base}/kollect-windows-amd64.exe` },
+        { name: 'kollect-windows-arm64.exe', size: 153092096, browser_download_url: `${base}/kollect-windows-arm64.exe` }
     ];
     
     const downloads = createDownloadLinks(fallbackAssets);
