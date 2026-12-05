@@ -81,8 +81,9 @@
 
         <h2>Basic usage</h2>
         <div class="code-block">
-            <pre><code># AWS, Azure, GCP, Kubernetes, Docker and vSphere
-# (wherever credentials are detected)
+            <pre><code># Every platform whose credentials are available without prompting
+# (flags, environment variables or an existing CLI login); the rest
+# are skipped with a one-line "skipped: no credentials" message
 ./kollect --inventory all
 
 # Web interface only (import/view existing data)
