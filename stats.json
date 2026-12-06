@@ -5,35 +5,35 @@
     "assets": [
       {
         "name": "kollect-darwin-amd64",
-        "downloads": 0
+        "downloads": 3
       },
       {
         "name": "kollect-darwin-arm64",
-        "downloads": 0
+        "downloads": 1
       },
       {
         "name": "kollect-linux-386",
-        "downloads": 0
+        "downloads": 3
       },
       {
         "name": "kollect-linux-amd64",
-        "downloads": 0
+        "downloads": 1
       },
       {
         "name": "kollect-linux-arm64",
-        "downloads": 0
+        "downloads": 2
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 0
+        "downloads": 2
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 0
+        "downloads": 3
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 0
+        "downloads": 1
       }
     ]
   },
@@ -93,11 +93,11 @@
       },
       {
         "name": "kollect-linux-amd64",
-        "downloads": 3
+        "downloads": 6
       },
       {
         "name": "kollect-linux-arm64",
-        "downloads": 2
+        "downloads": 5
       },
       {
         "name": "kollect-windows-386.exe",
@@ -253,15 +253,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 8
+        "downloads": 9
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 7
+        "downloads": 8
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 10
+        "downloads": 11
       }
     ]
   },
@@ -291,15 +291,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 4
+        "downloads": 5
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -329,15 +329,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 2
+        "downloads": 3
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 5
+        "downloads": 6
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -367,15 +367,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 3
+        "downloads": 4
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 8
+        "downloads": 9
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -405,15 +405,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 2
+        "downloads": 3
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 5
+        "downloads": 6
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 2
+        "downloads": 3
       }
     ]
   },
@@ -443,15 +443,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 3
+        "downloads": 4
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -481,15 +481,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
-      },
-      {
-        "name": "kollect-windows-amd64.exe",
         "downloads": 2
       },
       {
+        "name": "kollect-windows-amd64.exe",
+        "downloads": 3
+      },
+      {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -519,15 +519,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -557,15 +557,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -595,15 +595,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -633,15 +633,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -671,15 +671,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 6
+        "downloads": 7
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 4
+        "downloads": 5
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 2
+        "downloads": 3
       }
     ]
   },
@@ -709,15 +709,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
-      },
-      {
-        "name": "kollect-windows-amd64.exe",
         "downloads": 2
       },
       {
+        "name": "kollect-windows-amd64.exe",
+        "downloads": 3
+      },
+      {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -747,15 +747,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 2
+        "downloads": 3
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 2
+        "downloads": 3
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 2
+        "downloads": 3
       }
     ]
   },
@@ -785,15 +785,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 2
+        "downloads": 3
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 6
+        "downloads": 7
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 2
+        "downloads": 3
       }
     ]
   },
@@ -823,15 +823,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
-      },
-      {
-        "name": "kollect-windows-amd64.exe",
         "downloads": 2
       },
       {
+        "name": "kollect-windows-amd64.exe",
+        "downloads": 3
+      },
+      {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -861,15 +861,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 3
+        "downloads": 4
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 6
+        "downloads": 7
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 2
+        "downloads": 3
       }
     ]
   },
@@ -899,15 +899,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 1
+        "downloads": 2
       }
     ]
   },
@@ -937,15 +937,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 2
-      },
-      {
-        "name": "kollect-windows-amd64.exe",
         "downloads": 3
       },
       {
+        "name": "kollect-windows-amd64.exe",
+        "downloads": 4
+      },
+      {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 2
+        "downloads": 3
       }
     ]
   },
@@ -975,15 +975,15 @@
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 3
+        "downloads": 4
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 6
+        "downloads": 7
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 2
+        "downloads": 3
       }
     ]
   },
@@ -1005,23 +1005,23 @@
       },
       {
         "name": "kollect-linux-amd64",
-        "downloads": 18
+        "downloads": 20
       },
       {
         "name": "kollect-linux-arm64",
-        "downloads": 17
+        "downloads": 20
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 4
+        "downloads": 5
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 7
+        "downloads": 8
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 4
+        "downloads": 5
       }
     ]
   }
