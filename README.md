@@ -50,7 +50,7 @@ Invoke-WebRequest -Uri "https://github.com/MichaelCade/kollect-web/releases/late
 
 Grouped the way the app presents them:
 
-- **Cloud** — AWS, Azure, GCP (Oracle Cloud coming soon)
+- **Cloud** — AWS, Azure, GCP, Oracle Cloud
 - **Cloud-Native** — Kubernetes (including KubeVirt VMs), Red Hat OpenShift, Docker (SUSE Rancher coming soon)
 - **Data Clouds** — coming soon: Databricks, Snowflake, Microsoft Fabric, Microsoft Power Platform
 - **DevOps** — Terraform, HashiCorp Vault, GitHub, Azure DevOps, Atlassian Jira Cloud, Atlassian Confluence Cloud (GitLab and Bitbucket Cloud coming soon)

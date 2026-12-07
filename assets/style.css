@@ -774,6 +774,10 @@ body {
     background: linear-gradient(135deg, #4285F4, #357AE8);
 }
 
+.platform-badge.oracle {
+    background: linear-gradient(135deg, #C74634, #A33A2B);
+}
+
 .platform-badge.kubernetes {
     background: linear-gradient(135deg, #326CE5, #1A5DC6);
 }
