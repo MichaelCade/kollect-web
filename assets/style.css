@@ -786,6 +786,10 @@ body {
     background: linear-gradient(135deg, #2496ED, #0B7EC8);
 }
 
+.platform-badge.hpe {
+    background: linear-gradient(135deg, #01A982, #00775B);
+}
+
 .platform-badge.vsphere {
     background: linear-gradient(135deg, #607078, #4A5C66);
 }

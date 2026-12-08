@@ -124,7 +124,7 @@
                 <tr><th>Flag</th><th>Description</th><th>Example</th></tr>
             </thead>
             <tbody>
-                <tr><td><code>--inventory</code></td><td>Type of inventory to collect (<code>all</code>, <code>kubernetes</code>, <code>openshift</code>, <code>aws</code>, <code>azure</code>, <code>gcp</code>, <code>terraform</code>, <code>vault</code>, <code>docker</code>, <code>vsphere</code>, <code>proxmox</code>, <code>hyperv</code>, <code>nutanix</code>, <code>github</code>, <code>azuredevops</code>, <code>jira</code>, <code>confluence</code>)</td><td><code>--inventory aws</code></td></tr>
+                <tr><td><code>--inventory</code></td><td>Type of inventory to collect (<code>all</code>, <code>kubernetes</code>, <code>openshift</code>, <code>aws</code>, <code>azure</code>, <code>gcp</code>, <code>oci</code>, <code>terraform</code>, <code>vault</code>, <code>docker</code>, <code>vsphere</code>, <code>proxmox</code>, <code>hyperv</code>, <code>nutanix</code>, <code>hpevme</code>, <code>github</code>, <code>azuredevops</code>, <code>jira</code>, <code>confluence</code>)</td><td><code>--inventory aws</code></td></tr>
                 <tr><td><code>--browser</code></td><td>Open the web interface (can be used alone to import data)</td><td><code>--browser</code></td></tr>
                 <tr><td><code>--snapshots</code></td><td>Collect snapshots from all available platforms</td><td><code>--snapshots</code></td></tr>
                 <tr><td><code>--mcp</code></td><td>Start the MCP (Model Context Protocol) server</td><td><code>--mcp</code></td></tr>
@@ -207,6 +207,18 @@
                 <tr><td><code>--nutanix-insecure</code></td><td>Skip SSL verification (Community Edition uses a self-signed cert)</td><td><code>--nutanix-insecure</code></td></tr>
             </tbody>
         </table>
+
+        <h4>HPE VM Essentials</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--hpevme-server</code></td><td>VME Manager URL or address</td><td><code>--hpevme-server https://vme.example.com</code></td></tr>
+                <tr><td><code>--hpevme-token</code></td><td>Morpheus API access token (User Settings &rarr; API Access). Preferred over username/password</td><td><code>--hpevme-token ******</code></td></tr>
+                <tr><td><code>--hpevme-username</code></td><td>Username, used when no API token is given (exchanged for a token)</td><td><code>--hpevme-username kollect</code></td></tr>
+                <tr><td><code>--hpevme-password</code></td><td>Password, used when no API token is given</td><td><code>--hpevme-password ******</code></td></tr>
+                <tr><td><code>--hpevme-insecure</code></td><td>Skip SSL verification (the Manager uses a self-signed cert by default)</td><td><code>--hpevme-insecure</code></td></tr>
+            </tbody>
+        </table>
+        <p>Use a read-only role with Infrastructure and Backups: Read. Instance snapshots also need Provisioning: Instances read.</p>
 
         <h4>GitHub</h4>
         <table class="flag-table">
@@ -313,6 +325,11 @@ export HYPERV_AUTH="kerberos"   # HYPERV_REALM / HYPERV_KDC also supported</code
 export NUTANIX_USERNAME="admin"
 export NUTANIX_PASSWORD="******"
 export NUTANIX_INSECURE="true"</code></pre></div>
+
+        <h3>HPE VM Essentials</h3>
+        <div class="code-block"><pre><code>export HPEVME_SERVER="https://vme.example.com"
+export HPEVME_TOKEN="******"      # or HPEVME_USERNAME / HPEVME_PASSWORD
+export HPEVME_INSECURE="true"</code></pre></div>
 
         <h3>GitHub</h3>
         <div class="code-block"><pre><code>export GITHUB_TOKEN="ghp_..."

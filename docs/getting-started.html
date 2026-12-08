@@ -73,7 +73,7 @@
     <main class="doc-content">
         <h1>Getting Started with Kollect</h1>
 
-        <p>Kollect is a multi-cloud and infrastructure discovery tool that inventories resources across public clouds (AWS, Azure, GCP, Oracle Cloud), cloud-native platforms (Kubernetes, OpenShift, Docker), virtualization (VMware vSphere, Hyper-V, Proxmox, Nutanix), and DevOps platforms (Terraform, Vault, GitHub, Azure DevOps, Jira, Confluence) — all from a single self-contained binary.</p>
+        <p>Kollect is a multi-cloud and infrastructure discovery tool that inventories resources across public clouds (AWS, Azure, GCP, Oracle Cloud), cloud-native platforms (Kubernetes, OpenShift, Docker), virtualization (VMware vSphere, Hyper-V, Proxmox, Nutanix, HPE VM Essentials), and DevOps platforms (Terraform, Vault, GitHub, Azure DevOps, Jira, Confluence) — all from a single self-contained binary.</p>
 
         <h2>Download the binary</h2>
         <p>Grab the latest release for your platform. The binary is self-contained — there is nothing else to install.</p>
@@ -136,8 +136,8 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
 ./kollect --inventory all --browser
 
 # Valid inventory types:
-# kubernetes, openshift, aws, azure, gcp, terraform, vault,
-# docker, vsphere, proxmox, hyperv, nutanix, github,
+# kubernetes, openshift, aws, azure, gcp, oci, terraform, vault,
+# docker, vsphere, proxmox, hyperv, nutanix, hpevme, github,
 # azuredevops, jira, confluence, all</code></pre>
         </div>
 
@@ -182,6 +182,7 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
             <li><strong>Hyper-V</strong> — standalone hosts or Failover Clusters over WinRM, VMs and checkpoints</li>
             <li><strong>Proxmox VE</strong> — nodes, QEMU VMs, LXC, storage, pools, networks, snapshots and tags</li>
             <li><strong>Nutanix AHV</strong> — cluster, hosts, VMs, containers, volume groups, protection domains, snapshots</li>
+            <li><strong>HPE VM Essentials</strong> — clouds, clusters, hosts, VMs (including discovered VMs), datastores, networks, snapshots and backups via the Morpheus API</li>
             <li><strong>Terraform</strong> — resources, outputs and variables from local or remote state</li>
             <li><strong>Vault</strong> — server info, auth methods, secrets engines, policies, namespaces, audit devices</li>
             <li><strong>GitHub</strong> — repositories, branches, tags, languages, releases, LFS, org members and teams (github.com or Enterprise Server)</li>

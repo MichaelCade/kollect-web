@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kollect - Multi-Cloud & Infrastructure Discovery Tool</title>
-    <meta name="description" content="Kollect inventories AWS, Azure, GCP, Kubernetes, OpenShift, Docker, VMware vSphere, Hyper-V, Proxmox, Nutanix, Terraform, Vault, GitHub, Azure DevOps, Jira and Confluence — with snapshot hunting, cost estimates, a topology mapper, masked exports, PostgreSQL history and a built-in MCP server for AI-powered analysis.">
+    <meta name="description" content="Kollect inventories AWS, Azure, GCP, Kubernetes, OpenShift, Docker, VMware vSphere, Hyper-V, Proxmox, Nutanix, HPE VM Essentials, Terraform, Vault, GitHub, Azure DevOps, Jira and Confluence — with snapshot hunting, cost estimates, a topology mapper, masked exports, PostgreSQL history and a built-in MCP server for AI-powered analysis.">
     <script>
         // Pre-paint theme: use the saved choice, else follow the OS preference.
         (function () {
@@ -118,7 +118,7 @@
                                     <span class="mini-btn" title="Microsoft Hyper-V"><img src="assets/hyperv.png" alt="Hyper-V"></span>
                                     <span class="mini-btn" title="Proxmox VE"><img src="assets/proxmox.png" alt="Proxmox VE"></span>
                                     <span class="mini-btn" title="Nutanix AHV"><img src="assets/nutanix.png" alt="Nutanix AHV"></span>
-                                    <span class="mini-btn soon" title="HPE VM Essentials (coming soon)"><img src="assets/hpe.png" alt="HPE VM Essentials"></span>
+                                    <span class="mini-btn" title="HPE VM Essentials"><img src="assets/hpe.png" alt="HPE VM Essentials"></span>
                                     <span class="mini-btn soon" title="XCP-ng (coming soon)"><img src="assets/xcp-ng.png" alt="XCP-ng"></span>
                                     <span class="mini-btn soon" title="OpenStack (coming soon)"><img class="logo-mono" src="assets/openstack.png" alt="OpenStack"></span>
                                 </div>
@@ -230,7 +230,7 @@
                             <span class="platform-badge" style="background: linear-gradient(135deg, #0078D4, #005A9E);"><img src="assets/hyperv.png" alt="Hyper-V" class="badge-logo"> Hyper-V</span>
                             <span class="platform-badge" style="background: linear-gradient(135deg, #E57000, #B35900);"><img src="assets/proxmox.png" alt="Proxmox VE" class="badge-logo"> Proxmox</span>
                             <span class="platform-badge" style="background: linear-gradient(135deg, #024DA1, #013A7A);"><img src="assets/nutanix.png" alt="Nutanix AHV" class="badge-logo"> Nutanix</span>
-                            <span class="platform-badge soon"><img src="assets/hpe.png" alt="HPE VM Essentials" class="badge-logo"> HPE <span class="soon-tag">SOON</span></span>
+                            <span class="platform-badge hpe"><img src="assets/hpe.png" alt="HPE VM Essentials" class="badge-logo"> HPE VME</span>
                             <span class="platform-badge soon"><img src="assets/xcp-ng.png" alt="XCP-ng" class="badge-logo"> XCP-ng <span class="soon-tag">SOON</span></span>
                             <span class="platform-badge soon"><img src="assets/openstack.png" alt="OpenStack" class="badge-logo"> OpenStack <span class="soon-tag">SOON</span></span>
                         </div>
@@ -239,6 +239,7 @@
                             <li>Microsoft Hyper-V - standalone hosts and failover clusters over WS-Man (NTLM or Kerberos), with checkpoints</li>
                             <li>Proxmox VE - nodes, QEMU VMs, LXC containers, storage, pools, snapshots and tags</li>
                             <li>Nutanix AHV - clusters, hosts, VMs, storage containers, volume groups, protection domains and snapshots</li>
+                            <li>HPE VM Essentials - via the Morpheus API on the VME Manager: clouds, clusters, hosts, VMs (discovered VMs included), datastores, networks, snapshots and backups</li>
                         </ul>
                     </div>
                 </div>

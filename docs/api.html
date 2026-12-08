@@ -112,7 +112,8 @@
   "vsphere":    { "VirtualMachines": [...], "Hosts": [...], "Datastores": [...], "Clusters": [...] },
   "proxmox":    { ... },
   "hyperv":     { ... },
-  "nutanix":    { ... }
+  "nutanix":    { ... },
+  "hpevme":     { "Clusters": [...], "Hosts": [...], "VirtualMachines": [...], "Datastores": [...], ... }
 }</code></pre></div>
         <p>A single-platform collection (including GitHub, Azure DevOps, Jira and Confluence) returns that platform's data directly.</p>
 
@@ -177,6 +178,7 @@
                 <tr><td>POST</td><td><code>/api/hyperv/connect</code></td><td>Connect to Hyper-V and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/proxmox/connect</code></td><td>Connect to Proxmox VE and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/nutanix/connect</code></td><td>Connect to Nutanix Prism and collect</td></tr>
+                <tr><td>POST</td><td><code>/api/hpevme/connect</code></td><td>Connect to the HPE VM Essentials Manager and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/github/connect</code></td><td>Collect GitHub. Body: <code>target</code> (required: org, user or <code>owner/repo</code>), <code>token</code>, <code>useLocalToken</code>, <code>baseURL</code>, <code>includeMembers</code>, <code>maxRepos</code>, <code>enrichMax</code></td></tr>
                 <tr><td>GET</td><td><code>/api/github/status</code></td><td>Whether a GitHub token exists on this machine: <code>{ "localToken": true, "source": "gh CLI" }</code> (never the token)</td></tr>
                 <tr><td>POST</td><td><code>/api/azuredevops/connect</code></td><td>Collect Azure DevOps. Body: <code>organization</code> (required), <code>token</code> or <code>useLocalToken</code>, <code>project</code>, <code>includeCICD</code>, <code>includeAccess</code>, <code>includeBoards</code>, <code>includeArtifacts</code>, <code>includeGovernance</code> (each defaults to true), <code>maxRepos</code>, <code>enrichMax</code></td></tr>

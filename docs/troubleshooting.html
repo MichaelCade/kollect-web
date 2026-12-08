@@ -197,6 +197,16 @@ dynamodb:DescribeTable</code></pre></div>
             </ol>
         </div>
 
+        <h3>HPE VM Essentials</h3>
+        <div class="error">
+            <p><strong>HPE VM Essentials shows a certificate error, or some data is missing.</strong></p>
+            <ol>
+                <li>The VME Manager uses a self-signed certificate by default — add <code>--hpevme-insecure</code>.</li>
+                <li>Prefer an API token (User Settings &rarr; API Access); username/password is exchanged for a token.</li>
+                <li>Give the account a read-only role with Infrastructure and Backups: Read. Missing instance snapshots (HTTP 403 in the log) need Provisioning: Instances read as well.</li>
+            </ol>
+        </div>
+
         <h3>Terraform</h3>
         <div class="error">
             <p><strong>Terraform shows "Not Connected".</strong></p>
