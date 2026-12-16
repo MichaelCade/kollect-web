@@ -806,6 +806,10 @@ body {
     background: linear-gradient(135deg, #24292e, #1b1f23);
 }
 
+.platform-badge.gitlab {
+    background: linear-gradient(135deg, #FC6D26, #E24329);
+}
+
 .platform-badge.azure-devops {
     background: linear-gradient(135deg, #0078D4, #005A9E);
 }

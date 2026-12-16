@@ -73,7 +73,7 @@
     <main class="doc-content">
         <h1>Getting Started with Kollect</h1>
 
-        <p>Kollect is a multi-cloud and infrastructure discovery tool that inventories resources across public clouds (AWS, Azure, GCP, Oracle Cloud), cloud-native platforms (Kubernetes, OpenShift, Docker), virtualization (VMware vSphere, Hyper-V, Proxmox, Nutanix, HPE VM Essentials), and DevOps platforms (Terraform, Vault, GitHub, Azure DevOps, Jira, Confluence) — all from a single self-contained binary.</p>
+        <p>Kollect is a multi-cloud and infrastructure discovery tool that inventories resources across public clouds (AWS, Azure, GCP, Oracle Cloud), cloud-native platforms (Kubernetes, OpenShift, Docker), virtualization (VMware vSphere, Hyper-V, Proxmox, Nutanix, HPE VM Essentials), and DevOps platforms (Terraform, Vault, GitHub, GitLab, Azure DevOps, Jira, Confluence) — all from a single self-contained binary.</p>
 
         <h2>Download the binary</h2>
         <p>Grab the latest release for your platform. The binary is self-contained — there is nothing else to install.</p>
@@ -122,7 +122,7 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
         <div class="code-block">
             <pre><code>./kollect --browser</code></pre>
         </div>
-        <p>From there you can click a platform to connect to it, or use the import button to load a previously exported JSON file.</p>
+        <p>From there you can click a platform to connect to it, or use the import button to load a previously exported JSON file. The web UI runs completely offline/air-gapped (zero external CDN assets) and uses 3-state toolbar status badges: green for loaded/connected, amber for CLI/config detected, and red for not configured.</p>
 
         <h3>2. Collect a specific platform</h3>
         <p>Point Kollect at a single platform, or collect everything it can reach:</p>
@@ -137,7 +137,7 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
 
 # Valid inventory types:
 # kubernetes, openshift, aws, azure, gcp, oci, terraform, vault,
-# docker, vsphere, proxmox, hyperv, nutanix, hpevme, github,
+# docker, vsphere, proxmox, hyperv, nutanix, hpevme, github, gitlab,
 # azuredevops, jira, confluence, all</code></pre>
         </div>
 
@@ -167,6 +167,7 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
             <li><code>--scenario-csv &lt;path&gt;</code> — export a Veeam Scenario Builder CSV</li>
             <li><code>--mask &lt;categories&gt;</code> — mask exports with consistent pseudonyms (<code>names</code>, <code>network</code>, <code>ids</code>, <code>people</code> or <code>all</code>)</li>
             <li><code>--db-host &lt;host&gt;</code> — save each collection to optional PostgreSQL inventory history (also <code>KOLLECT_DB_*</code>)</li>
+            <li><code>--ca-cert &lt;path&gt;</code> — custom CA PEM bundle for HTTPS collectors (also <code>KOLLECT_CA_CERT</code>)</li>
             <li><code>--help</code> — show all flags</li>
         </ul>
 
@@ -175,6 +176,7 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
             <li><strong>AWS</strong> — ~35 services across all regions: EC2, EBS, S3, RDS/Aurora, DynamoDB, EFS, FSx, EKS/ECS, Lambda, networking, IAM, KMS, Backup vaults, snapshots and AMIs</li>
             <li><strong>Azure</strong> — VMs, VMSS, AKS, disks, storage accounts, blob containers, file shares, VNets, SQL, CosmosDB, App Services, Key Vaults, snapshots</li>
             <li><strong>GCP</strong> — Compute, GKE, Cloud Run, Functions, disks, GCS, Filestore, Cloud SQL, BigQuery, Pub/Sub, VPCs, snapshots, machine images</li>
+            <li><strong>Oracle Cloud (OCI)</strong> — every subscribed region and compartment: compute instances, boot/block volumes with backup policies, volume backups, Object Storage, File Storage, Autonomous DB, DB systems, MySQL, OKE, VCNs</li>
             <li><strong>Kubernetes</strong> — nodes, namespaces, workloads, services, ingress, PV/PVC/StorageClass, VolumeSnapshots, CRDs, KubeVirt VMs and DataVolumes</li>
             <li><strong>OpenShift</strong> — the Kubernetes data plus Projects, Routes, DeploymentConfigs, BuildConfigs, ImageStreams, SCCs, Operators, MachineSets and OpenShift Virtualization VMs</li>
             <li><strong>Docker</strong> — containers, images, volumes, networks</li>
@@ -186,6 +188,7 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
             <li><strong>Terraform</strong> — resources, outputs and variables from local or remote state</li>
             <li><strong>Vault</strong> — server info, auth methods, secrets engines, policies, namespaces, audit devices</li>
             <li><strong>GitHub</strong> — repositories, branches, tags, languages, releases, LFS, org members and teams (github.com or Enterprise Server)</li>
+            <li><strong>GitLab (GitLab.com)</strong> — groups, subgroups and projects with storage statistics, branches, tags, releases, open MRs, pipelines, environments, CI/CD variable keys (never values), webhooks, members and group runners</li>
             <li><strong>Azure DevOps</strong> — repos, CI/CD, access &amp; identity, boards, artifacts and governance</li>
             <li><strong>Jira Cloud</strong> — projects, issues, boards, sprints, workflows, schemes, Service Management, users, audit summary</li>
             <li><strong>Confluence Cloud</strong> — spaces, pages, versions, blogs, attachments, macros, labels, permissions, audit summary</li>

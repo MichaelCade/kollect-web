@@ -128,16 +128,24 @@
         </div>
         <div class="endpoint">
             <h3><span class="method get">GET</span> /api/costs</h3>
-            <p>Cost analysis for cloud resources and snapshots (Cost Explorer).</p>
+            <p>Cost analysis for cloud resources and snapshots (Cost Explorer). Estimates directly from your loaded inventory — including live sessions, imported JSON, or PostgreSQL history runs.</p>
             <h4>Query parameters</h4>
-            <ul><li><code>platform</code> — <code>aws</code>, <code>azure</code>, <code>gcp</code>, or <code>all</code> (default <code>all</code>)</li></ul>
+            <ul>
+                <li><code>platform</code> — <code>aws</code>, <code>azure</code>, <code>gcp</code>, or <code>all</code> (default <code>all</code>)</li>
+                <li><code>source</code> — <code>auto</code> (default: loaded inventory first, falling back to live collection), <code>loaded</code> (only loaded inventory), or <code>live</code> (force live collection)</li>
+            </ul>
         </div>
 
         <h2>Status &amp; export</h2>
         <div class="endpoint">
             <h3><span class="method get">GET</span> /api/check-credentials</h3>
             <p>Report which platforms have working credentials — used for the connection badges in the UI.</p>
-            <div class="code-block"><pre><code>{ "aws": true, "azure": false, "gcp": true, "kubernetes": true, "docker": true, "terraform": false, "vsphere": false, "github": true, "jira": false, ... }</code></pre></div>
+            <h4>Query parameters</h4>
+            <ul>
+                <li><code>details=true</code> — return a 3-state status object per platform (<code>loaded</code>, <code>configured</code>, or <code>not_configured</code>) with the detection source</li>
+                <li><code>refresh=true</code> — bypass the cache and force a fresh credential probe</li>
+            </ul>
+            <div class="code-block"><pre><code>{ "aws": true, "azure": false, "gcp": true, "kubernetes": true, "docker": true, "terraform": false, "vsphere": false, "github": true, "gitlab": true, "jira": false, ... }</code></pre></div>
         </div>
         <div class="endpoint">
             <h3><span class="method get">GET</span> /api/export/scenario</h3>
@@ -174,6 +182,7 @@
                 <tr><td>POST</td><td><code>/api/terraform/connect</code></td><td>Analyze Terraform state</td></tr>
                 <tr><td>POST</td><td><code>/api/terraform/upload-state</code></td><td>Upload a Terraform state file</td></tr>
                 <tr><td>POST</td><td><code>/api/vault/connect</code></td><td>Connect to Vault and collect</td></tr>
+                <tr><td>GET</td><td><code>/api/vault/cli-status</code></td><td>Whether local Vault CLI or environment credentials exist</td></tr>
                 <tr><td>GET / POST</td><td><code>/api/vsphere</code>, <code>/api/vsphere/collect</code></td><td>vSphere status and collection</td></tr>
                 <tr><td>POST</td><td><code>/api/hyperv/connect</code></td><td>Connect to Hyper-V and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/proxmox/connect</code></td><td>Connect to Proxmox VE and collect</td></tr>
@@ -181,6 +190,8 @@
                 <tr><td>POST</td><td><code>/api/hpevme/connect</code></td><td>Connect to the HPE VM Essentials Manager and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/github/connect</code></td><td>Collect GitHub. Body: <code>target</code> (required: org, user or <code>owner/repo</code>), <code>token</code>, <code>useLocalToken</code>, <code>baseURL</code>, <code>includeMembers</code>, <code>maxRepos</code>, <code>enrichMax</code></td></tr>
                 <tr><td>GET</td><td><code>/api/github/status</code></td><td>Whether a GitHub token exists on this machine: <code>{ "localToken": true, "source": "gh CLI" }</code> (never the token)</td></tr>
+                <tr><td>POST</td><td><code>/api/gitlab/connect</code></td><td>Collect GitLab.com. Body: <code>target</code>, <code>token</code>, <code>useLocalToken</code>, <code>includeMembers</code>, <code>maxProjects</code>, <code>enrichMax</code></td></tr>
+                <tr><td>GET</td><td><code>/api/gitlab/status</code></td><td>Whether a GitLab token exists on this machine: <code>{ "localToken": true, "source": "..." }</code> (never the token)</td></tr>
                 <tr><td>POST</td><td><code>/api/azuredevops/connect</code></td><td>Collect Azure DevOps. Body: <code>organization</code> (required), <code>token</code> or <code>useLocalToken</code>, <code>project</code>, <code>includeCICD</code>, <code>includeAccess</code>, <code>includeBoards</code>, <code>includeArtifacts</code>, <code>includeGovernance</code> (each defaults to true), <code>maxRepos</code>, <code>enrichMax</code></td></tr>
                 <tr><td>GET</td><td><code>/api/azuredevops/status</code></td><td>Whether a local credential (PAT env var or Azure CLI) exists: <code>{ "localToken", "source" }</code></td></tr>
                 <tr><td>POST</td><td><code>/api/jira/connect</code></td><td>Collect Jira Cloud. Body: <code>site</code>, <code>email</code>, <code>token</code> (or <code>useLocalToken</code>), <code>projects</code>, <code>includeBoards</code>, <code>includeConfig</code>, <code>includeUsers</code>, <code>includeServiceManagement</code>, <code>includeAudit</code>, <code>scanContent</code>, <code>maxScanIssues</code></td></tr>

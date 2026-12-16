@@ -75,8 +75,8 @@
 
         <h2>Start here</h2>
         <h3>Check platform connections</h3>
-        <p>See which platforms Kollect can reach:</p>
-        <div class="code-block"><pre><code>curl http://localhost:8080/api/check-credentials</code></pre></div>
+        <p>See which platforms Kollect can reach (add <code>?details=true</code> for 3-state status: <code>loaded</code>, <code>configured</code>, or <code>not_configured</code>):</p>
+        <div class="code-block"><pre><code>curl "http://localhost:8080/api/check-credentials?details=true"</code></pre></div>
 
         <h3>No data showing</h3>
         <ol>
@@ -153,24 +153,27 @@ dynamodb:DescribeTable</code></pre></div>
             <p><strong>Docker shows "Not Connected" or "permission denied".</strong></p>
             <ol>
                 <li>Test the daemon: <code>docker info</code> / <code>docker ps</code></li>
+                <li>On macOS and Linux, Kollect auto-discovers the active Docker CLI context and common local sockets (Docker Desktop, OrbStack, Colima, Rancher Desktop). If your daemon is on a non-standard socket, export <code>DOCKER_HOST</code>.</li>
                 <li>On Linux, add your user to the docker group: <code>sudo usermod -aG docker $USER</code> (then log out/in)</li>
-                <li>Point at a specific socket/host:
-                    <div class="code-block"><pre><code>./kollect --inventory docker --docker-host unix:///var/run/docker.sock</code></pre></div>
+                <li>Point at a specific socket or remote host (<code>tcp://host:2375</code> or <code>host:2375</code>):
+                    <div class="code-block"><pre><code>./kollect --inventory docker --docker-host unix:///var/run/docker.sock
+# or remote host:
+./kollect --inventory docker --docker-host tcp://192.168.1.50:2375</code></pre></div>
                 </li>
             </ol>
         </div>
 
         <h3>VMware vSphere</h3>
         <div class="error">
-            <p><strong>vSphere shows "Not Connected".</strong></p>
+            <p><strong>vSphere shows "Not Connected" or a certificate error.</strong></p>
             <ol>
                 <li>Check connectivity: <code>ping vcenter.example.com</code></li>
-                <li>Connect with flags (add <code>--vsphere-insecure</code> for self-signed certs):
+                <li>TLS 1.2+ verification is enabled by default. For private CAs, pass <code>--ca-cert /path/to/ca.pem</code> (or set <code>KOLLECT_CA_CERT</code>); add <code>--vsphere-insecure</code> only for untrusted self-signed certs:
                     <div class="code-block"><pre><code>./kollect --inventory vsphere \
   --vsphere-server vcenter.example.com \
   --vsphere-username readonly@vsphere.local \
   --vsphere-password '******' \
-  --vsphere-insecure</code></pre></div>
+  --ca-cert /path/to/ca.pem</code></pre></div>
                 </li>
                 <li>Or use <code>VSPHERE_SERVER</code> / <code>VSPHERE_USERNAME</code> / <code>VSPHERE_PASSWORD</code> / <code>VSPHERE_INSECURE</code>.</li>
             </ol>
@@ -180,7 +183,7 @@ dynamodb:DescribeTable</code></pre></div>
         <div class="error">
             <p><strong>Hyper-V connection fails or returns an empty body / 500.</strong></p>
             <ol>
-                <li>Kollect connects over WinRM. Domain hosts that enforce message encryption need HTTPS: add <code>--hyperv-https</code>.</li>
+                <li>Kollect connects over WinRM. Domain hosts that enforce message encryption need HTTPS: add <code>--hyperv-https</code> (with <code>--ca-cert</code> for internal CAs).</li>
                 <li>For domain accounts, try Kerberos: <code>--hyperv-auth kerberos</code> (with <code>--hyperv-realm</code> / <code>--hyperv-kdc</code> if discovery fails).</li>
                 <li>To include a failover cluster's nodes, add <code>--hyperv-cluster</code>.</li>
                 <li>Confirm WinRM is enabled on the host (<code>Enable-PSRemoting</code>) and reachable on 5985/5986.</li>
@@ -191,7 +194,7 @@ dynamodb:DescribeTable</code></pre></div>
         <div class="error">
             <p><strong>Proxmox or Nutanix shows a certificate error.</strong></p>
             <ol>
-                <li>Both commonly use self-signed certificates — add <code>--proxmox-insecure</code> or <code>--nutanix-insecure</code>.</li>
+                <li>TLS 1.2+ verification is enabled by default — pass <code>--ca-cert</code> (or <code>KOLLECT_CA_CERT</code>) for an internal CA, or add <code>--proxmox-insecure</code> / <code>--nutanix-insecure</code> for self-signed certs.</li>
                 <li>Proxmox accepts either an API token (<code>--proxmox-token user@realm!id=secret</code>) or username/password.</li>
                 <li>Nutanix Prism Element listens on port 9440 by default.</li>
             </ol>
@@ -201,7 +204,7 @@ dynamodb:DescribeTable</code></pre></div>
         <div class="error">
             <p><strong>HPE VM Essentials shows a certificate error, or some data is missing.</strong></p>
             <ol>
-                <li>The VME Manager uses a self-signed certificate by default — add <code>--hpevme-insecure</code>.</li>
+                <li>TLS 1.2+ verification is enabled by default — pass <code>--ca-cert</code> (or <code>KOLLECT_CA_CERT</code>) for an internal CA, or add <code>--hpevme-insecure</code> if the VME Manager uses a self-signed certificate.</li>
                 <li>Prefer an API token (User Settings &rarr; API Access); username/password is exchanged for a token.</li>
                 <li>Give the account a read-only role with Infrastructure and Backups: Read. Missing instance snapshots (HTTP 403 in the log) need Provisioning: Instances read as well.</li>
             </ol>
@@ -237,6 +240,16 @@ export VAULT_TOKEN="s.abc123..."
                 <li>A 404 for a private org, user or repo usually means a token is needed; otherwise check the target name.</li>
                 <li>Org members and teams (<code>--github-include-members</code>) need a token and an org target.</li>
                 <li>GitHub Enterprise Server: pass the API base URL, e.g. <code>--github-base-url https://ghe.example.com/api/v3/</code>. In the UI, local tokens for GHES come from <code>GH_ENTERPRISE_TOKEN</code> or <code>gh auth login --hostname &lt;host&gt;</code>.</li>
+            </ol>
+        </div>
+
+        <h3>GitLab (GitLab.com)</h3>
+        <div class="error">
+            <p><strong>GitLab returns 401/403 or omits storage statistics.</strong></p>
+            <ol>
+                <li>Currently supports GitLab.com (SaaS). Without a token, only public projects/groups are visible and storage statistics are omitted.</li>
+                <li>Provide a token with the <code>read_api</code> scope via <code>--gitlab-token</code>, <code>GITLAB_TOKEN</code> / <code>GITLAB_ACCESS_TOKEN</code>, or authenticate with the <code>glab</code> CLI.</li>
+                <li>Collecting group or project members (<code>--gitlab-include-members</code>) requires a token.</li>
             </ol>
         </div>
 
