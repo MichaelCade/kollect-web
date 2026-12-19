@@ -786,6 +786,10 @@ body {
     background: linear-gradient(135deg, #2496ED, #0B7EC8);
 }
 
+.platform-badge.rancher {
+    background: linear-gradient(135deg, #2453FF, #0C2FC2);
+}
+
 .platform-badge.hpe {
     background: linear-gradient(135deg, #01A982, #00775B);
 }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kollect - Multi-Cloud & Infrastructure Discovery Tool</title>
-    <meta name="description" content="Kollect inventories AWS, Azure, GCP, Oracle Cloud, Kubernetes, OpenShift, Docker, VMware vSphere, Hyper-V, Proxmox, Nutanix, HPE VM Essentials, Terraform, Vault, GitHub, GitLab, Azure DevOps, Jira and Confluence — with snapshot hunting, cost estimates, a topology mapper, masked exports, PostgreSQL history and a built-in MCP server for AI-powered analysis.">
+    <meta name="description" content="Kollect inventories AWS, Azure, GCP, Oracle Cloud, Kubernetes, OpenShift, Docker, SUSE Rancher, VMware vSphere, Hyper-V, Proxmox, Nutanix, HPE VM Essentials, Terraform, Vault, GitHub, GitLab, Azure DevOps, Jira and Confluence — with snapshot hunting, cost estimates, a topology mapper, masked exports, PostgreSQL history and a built-in MCP server for AI-powered analysis.">
     <script>
         // Pre-paint theme: use the saved choice, else follow the OS preference.
         (function () {
@@ -86,7 +86,7 @@
                                 <div class="mini-buttons">
                                     <span class="mini-btn" title="Kubernetes"><img src="assets/kubernetes.svg" alt="Kubernetes"></span>
                                     <span class="mini-btn" title="Red Hat OpenShift"><img src="assets/openshift.png" alt="OpenShift"></span>
-                                    <span class="mini-btn soon" title="SUSE Rancher (coming soon)"><img class="logo-mono" src="assets/rancher.svg" alt="Rancher"></span>
+                                    <span class="mini-btn" title="SUSE Rancher"><img class="logo-mono" src="assets/rancher.svg" alt="Rancher"></span>
                                     <span class="mini-btn" title="Docker"><img src="assets/docker.svg" alt="Docker"></span>
                                 </div>
                             </div>
@@ -173,12 +173,13 @@
                             <span class="platform-badge kubernetes"><img src="assets/kubernetes.svg" alt="Kubernetes" class="badge-logo"> Kubernetes</span>
                             <span class="platform-badge" style="background: linear-gradient(135deg, #EE0000, #A30000);"><img src="assets/openshift.png" alt="OpenShift" class="badge-logo"> OpenShift</span>
                             <span class="platform-badge docker"><img src="assets/docker.svg" alt="Docker" class="badge-logo"> Docker</span>
-                            <span class="platform-badge soon"><img src="assets/rancher.svg" alt="Rancher" class="badge-logo"> Rancher <span class="soon-tag">SOON</span></span>
+                            <span class="platform-badge rancher"><img src="assets/rancher.svg" alt="Rancher" class="badge-logo"> Rancher</span>
                         </div>
                         <ul class="lane-list">
                             <li>Kubernetes - nodes, workloads, services, ingress, network policies, storage (PV/PVC/StorageClass), volume snapshots, CRDs and KubeVirt VMs</li>
                             <li>Red Hat OpenShift - everything above plus projects, routes, build and image configs, SCCs, operators, machine sets and OpenShift Virtualization VMs</li>
                             <li>Docker - containers, images, volumes and networks via local CLI context/socket auto-discovery (macOS &amp; Linux) or a remote host</li>
+                            <li>SUSE Rancher - every managed cluster (provider, version, state, capacity, Harvester), nodes, projects, Rancher Apps (flags Veeam Kasten, Rancher Backups and Velero), Fleet GitRepos, cloud credential names and user counts, with optional full Kubernetes inventory per cluster via the Rancher proxy</li>
                         </ul>
                     </div>
                     <div class="platform-lane">
