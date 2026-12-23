@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kollect - Multi-Cloud & Infrastructure Discovery Tool</title>
+    <title>Kollect - Multi-Cloud &amp; Infrastructure Discovery Tool</title>
     <meta name="description" content="Kollect inventories AWS, Azure, GCP, Oracle Cloud, Kubernetes, OpenShift, Docker, SUSE Rancher, VMware vSphere, Hyper-V, Proxmox, Nutanix, HPE VM Essentials, Terraform, Vault, GitHub, GitLab, Azure DevOps, Jira and Confluence — with snapshot hunting, cost estimates, a topology mapper, masked exports, PostgreSQL history and a built-in MCP server for AI-powered analysis.">
     <script>
         // Pre-paint theme: use the saved choice, else follow the OS preference.
@@ -16,359 +16,252 @@
             document.documentElement.setAttribute('data-theme', t);
         })();
     </script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="assets/style.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="assets/landing.css" rel="stylesheet">
 </head>
 <body>
     <header class="header">
-        <nav class="nav">
-            <div class="nav-container">
-                <div class="nav-brand">
-                    <img src="assets/Kollect.png" class="site-logo" data-logo-light="assets/Kollect.png" data-logo-dark="assets/dark_Kollect.png" alt="Kollect" style="height: 32px; margin-right: 8px;">
-                    <span>Kollect</span>
-                </div>
-                <ul class="nav-menu">
-                    <li><a href="#platforms">Platforms</a></li>
-                    <li><a href="#capabilities">Capabilities</a></li>
-                    <li><a href="#download">Download</a></li>
-                    <li><a href="#docs">Docs</a></li>
-                    <li><a href="stats.html">Stats</a></li>
-                    <li><a href="https://github.com/MichaelCade/kollect-web" target="_blank">GitHub</a></li>
-                    <li class="nav-toggle-item"><button class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
-                </ul>
-            </div>
-        </nav>
+        <div class="container nav">
+            <a href="#" class="nav-brand">
+                <img src="assets/Kollect.png" class="site-logo" data-logo-light="assets/Kollect.png" data-logo-dark="assets/dark_Kollect.png" alt="Kollect">
+                <span>Kollect</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#platforms">Platforms</a></li>
+                <li><a href="#capabilities">Capabilities</a></li>
+                <li><a href="#download">Download</a></li>
+                <li><a href="#docs">Docs</a></li>
+                <li><a href="stats.html">Stats</a></li>
+                <li><a href="https://github.com/MichaelCade/kollect-web" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+            <button class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        </div>
     </header>
 
     <main>
         <!-- Hero Section -->
         <section class="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <h1>Multi-Cloud & Infrastructure Discovery Made Simple</h1>
-                    <p class="hero-subtitle">Born from Kubernetes discovery, Kollect now inventories your entire estate — public clouds, containers, data clouds, virtualization, and DevOps tooling — through one web interface, a single binary, and a built-in MCP server for AI-powered analysis.</p>
+            <div class="container hero-grid">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> Single Binary · Read-Only · Built-in MCP Server</div>
+                    <h1><span>Multi-Cloud &amp; Infrastructure Discovery,</span> Made Simple.</h1>
+                    <p class="hero-sub">Born from Kubernetes discovery, Kollect inventories your entire estate — public clouds, containers, data clouds, virtualization, and DevOps tooling — through one web interface, a single binary, and a built-in MCP server for AI-powered analysis.</p>
                     <div class="hero-actions">
-                        <a href="#download" class="btn btn-primary">
-                            <i class="fas fa-download"></i>
-                            Download Latest
-                        </a>
-                        <a href="#platforms" class="btn btn-outline">
-                            <i class="fas fa-layer-group"></i>
-                            See Platforms
-                        </a>
+                        <a href="#download" class="btn btn-primary"><i class="fas fa-download"></i> Download Latest</a>
+                        <a href="#platforms" class="btn btn-secondary"><i class="fas fa-layer-group"></i> Explore Platforms</a>
                     </div>
                 </div>
-                <div class="hero-image">
-                    <div class="dashboard-preview">
-                        <div class="dashboard-header">
-                            <div class="dashboard-title">
-                                <img src="assets/Kollect.png" class="site-logo" data-logo-light="assets/Kollect.png" data-logo-dark="assets/dark_Kollect.png" alt="" style="height: 18px; margin-right: 6px; vertical-align: middle;">
-                                Kollect
-                            </div>
-                            <div class="dashboard-status">
-                                <span class="status-dot active"></span>
-                                <span>Scanning...</span>
+
+                <!-- Dashboard Preview -->
+                <div class="dashboard-preview">
+                    <div class="dashboard-header">
+                        <div class="dashboard-title">
+                            <img src="assets/Kollect.png" class="site-logo" data-logo-light="assets/Kollect.png" data-logo-dark="assets/dark_Kollect.png" alt="" style="height: 17px;">
+                            <span>Kollect</span>
+                        </div>
+                        <div class="dashboard-status"><span class="status-dot"></span><span>Scanning...</span></div>
+                    </div>
+                    <div class="mini-lanes">
+                        <div class="mini-lane">
+                            <div class="mini-lane-label">Cloud</div>
+                            <div class="mini-buttons">
+                                <span class="mini-btn" title="AWS"><img src="assets/aws.svg" alt="AWS"></span>
+                                <span class="mini-btn" title="Azure"><img src="assets/azure.svg" alt="Azure"></span>
+                                <span class="mini-btn" title="Google Cloud"><img src="assets/gcp.svg" alt="Google Cloud"></span>
+                                <span class="mini-btn" title="Oracle Cloud"><img src="assets/oracle.png" alt="Oracle Cloud"></span>
+                                <span class="mini-btn soon" title="Cloudflare (coming soon)"><img class="logo-mono" src="assets/cloudflare.svg" alt="Cloudflare"></span>
                             </div>
                         </div>
-                        <div class="mini-lanes">
-                            <div class="mini-lane">
-                                <div class="mini-lane-label">Cloud</div>
-                                <div class="mini-buttons">
-                                    <span class="mini-btn" title="AWS"><img src="assets/aws.svg" alt="AWS"></span>
-                                    <span class="mini-btn" title="Azure"><img src="assets/azure.svg" alt="Azure"></span>
-                                    <span class="mini-btn" title="Google Cloud"><img src="assets/gcp.svg" alt="Google Cloud"></span>
-                                    <span class="mini-btn" title="Oracle Cloud"><img src="assets/oracle.png" alt="Oracle Cloud"></span>
-                                    <span class="mini-btn soon" title="Cloudflare (coming soon)"><img class="logo-mono" src="assets/cloudflare.svg" alt="Cloudflare"></span>
-                                </div>
-                            </div>
-                            <div class="mini-lane">
-                                <div class="mini-lane-label">Cloud-Native</div>
-                                <div class="mini-buttons">
-                                    <span class="mini-btn" title="Kubernetes"><img src="assets/kubernetes.svg" alt="Kubernetes"></span>
-                                    <span class="mini-btn" title="Red Hat OpenShift"><img src="assets/openshift.png" alt="OpenShift"></span>
-                                    <span class="mini-btn" title="SUSE Rancher"><img class="logo-mono" src="assets/rancher.svg" alt="Rancher"></span>
-                                    <span class="mini-btn" title="Docker"><img src="assets/docker.svg" alt="Docker"></span>
-                                </div>
-                            </div>
-                            <div class="mini-lane">
-                                <div class="mini-lane-label">Data Clouds</div>
-                                <div class="mini-buttons">
-                                    <span class="mini-btn soon" title="Databricks (coming soon)"><img class="logo-mono" src="assets/databricks.png" alt="Databricks"></span>
-                                    <span class="mini-btn soon" title="Snowflake (coming soon)"><img class="logo-mono" src="assets/snowflake.png" alt="Snowflake"></span>
-                                    <span class="mini-btn soon" title="Microsoft Fabric (coming soon)"><img class="logo-shaded" src="assets/fabric.png" alt="Microsoft Fabric"></span>
-                                    <span class="mini-btn soon" title="Microsoft Power Platform (coming soon)"><img class="logo-mono" src="assets/power.png" alt="Power Platform"></span>
-                                </div>
-                            </div>
-                            <div class="mini-lane">
-                                <div class="mini-lane-label">DevOps</div>
-                                <div class="mini-buttons">
-                                    <span class="mini-btn" title="HashiCorp Terraform"><img src="assets/terraform.svg" alt="Terraform"></span>
-                                    <span class="mini-btn" title="HashiCorp Vault"><img src="assets/vault.png" alt="Vault"></span>
-                                    <span class="mini-btn" title="GitHub"><img src="assets/github.png" alt="GitHub"></span>
-                                    <span class="mini-btn" title="GitLab (GitLab.com)"><img class="logo-mono" src="assets/gitlab.png" alt="GitLab"></span>
-                                    <span class="mini-btn" title="Azure DevOps"><img src="assets/azure-devops.png" alt="Azure DevOps"></span>
-                                    <span class="mini-btn soon" title="Atlassian Bitbucket Cloud (coming soon)"><img class="logo-mono" src="assets/bitbucket.svg" alt="Bitbucket"></span>
-                                    <span class="mini-btn" title="Atlassian Jira"><img src="assets/jira.png" alt="Jira"></span>
-                                    <span class="mini-btn" title="Atlassian Confluence"><img src="assets/confluence.png" alt="Confluence"></span>
-                                </div>
-                            </div>
-                            <div class="mini-lane">
-                                <div class="mini-lane-label">Virtualization</div>
-                                <div class="mini-buttons">
-                                    <span class="mini-btn" title="VMware vSphere"><img src="assets/vsphere.png" alt="vSphere"></span>
-                                    <span class="mini-btn" title="Microsoft Hyper-V"><img src="assets/hyperv.png" alt="Hyper-V"></span>
-                                    <span class="mini-btn" title="Proxmox VE"><img src="assets/proxmox.png" alt="Proxmox VE"></span>
-                                    <span class="mini-btn" title="Nutanix AHV"><img src="assets/nutanix.png" alt="Nutanix AHV"></span>
-                                    <span class="mini-btn" title="HPE VM Essentials"><img src="assets/hpe.png" alt="HPE VM Essentials"></span>
-                                    <span class="mini-btn" title="XCP-ng"><img src="assets/xcp-ng.png" alt="XCP-ng"></span>
-                                    <span class="mini-btn soon" title="OpenStack (coming soon)"><img class="logo-mono" src="assets/openstack.png" alt="OpenStack"></span>
-                                </div>
+                        <div class="mini-lane">
+                            <div class="mini-lane-label">Cloud-Native</div>
+                            <div class="mini-buttons">
+                                <span class="mini-btn" title="Kubernetes"><img src="assets/kubernetes.svg" alt="Kubernetes"></span>
+                                <span class="mini-btn" title="Red Hat OpenShift"><img src="assets/openshift.png" alt="OpenShift"></span>
+                                <span class="mini-btn" title="SUSE Rancher"><img class="logo-mono" src="assets/rancher.svg" alt="Rancher"></span>
+                                <span class="mini-btn" title="Docker"><img src="assets/docker.svg" alt="Docker"></span>
                             </div>
                         </div>
-                        <div class="mini-tools">
-                            <span class="mini-tool" title="Snapshot Hunter"><i class="fas fa-clone"></i></span>
-                            <span class="mini-tool" title="Cost Explorer"><i class="fas fa-dollar-sign"></i></span>
-                            <span class="mini-tool" title="Platform Mapper (experimental)"><i class="fas fa-map"></i></span>
-                            <span class="mini-tool" title="Export"><i class="fas fa-download"></i></span>
-                            <span class="mini-tool" title="Inventory history (PostgreSQL)"><img src="assets/postgres.png" alt="PostgreSQL"></span>
-                            <span class="mini-tool" title="Scenario Builder CSV"><i class="fas fa-file-csv"></i></span>
+                        <div class="mini-lane">
+                            <div class="mini-lane-label">Data Clouds</div>
+                            <div class="mini-buttons">
+                                <span class="mini-btn soon" title="Databricks (coming soon)"><img class="logo-mono" src="assets/databricks.png" alt="Databricks"></span>
+                                <span class="mini-btn soon" title="Snowflake (coming soon)"><img class="logo-mono" src="assets/snowflake.png" alt="Snowflake"></span>
+                                <span class="mini-btn soon" title="Microsoft Fabric (coming soon)"><img class="logo-shaded" src="assets/fabric.png" alt="Microsoft Fabric"></span>
+                                <span class="mini-btn soon" title="Microsoft Power Platform (coming soon)"><img class="logo-mono" src="assets/power.png" alt="Power Platform"></span>
+                            </div>
                         </div>
+                        <div class="mini-lane">
+                            <div class="mini-lane-label">DevOps</div>
+                            <div class="mini-buttons">
+                                <span class="mini-btn" title="HashiCorp Terraform"><img src="assets/terraform.svg" alt="Terraform"></span>
+                                <span class="mini-btn" title="HashiCorp Vault"><img src="assets/vault.png" alt="Vault"></span>
+                                <span class="mini-btn" title="GitHub"><img src="assets/github.png" alt="GitHub"></span>
+                                <span class="mini-btn" title="GitLab (GitLab.com)"><img class="logo-mono" src="assets/gitlab.png" alt="GitLab"></span>
+                                <span class="mini-btn" title="Azure DevOps"><img src="assets/azure-devops.png" alt="Azure DevOps"></span>
+                                <span class="mini-btn soon" title="Atlassian Bitbucket Cloud (coming soon)"><img class="logo-mono" src="assets/bitbucket.svg" alt="Bitbucket"></span>
+                                <span class="mini-btn" title="Atlassian Jira"><img src="assets/jira.png" alt="Jira"></span>
+                                <span class="mini-btn" title="Atlassian Confluence"><img src="assets/confluence.png" alt="Confluence"></span>
+                            </div>
+                        </div>
+                        <div class="mini-lane">
+                            <div class="mini-lane-label">Virtualization</div>
+                            <div class="mini-buttons">
+                                <span class="mini-btn" title="VMware vSphere"><img src="assets/vsphere.png" alt="vSphere"></span>
+                                <span class="mini-btn" title="Microsoft Hyper-V"><img src="assets/hyperv.png" alt="Hyper-V"></span>
+                                <span class="mini-btn" title="Proxmox VE"><img src="assets/proxmox.png" alt="Proxmox VE"></span>
+                                <span class="mini-btn" title="Nutanix AHV"><img src="assets/nutanix.png" alt="Nutanix AHV"></span>
+                                <span class="mini-btn" title="HPE VM Essentials"><img src="assets/hpe.png" alt="HPE VM Essentials"></span>
+                                <span class="mini-btn" title="XCP-ng"><img src="assets/xcp-ng.png" alt="XCP-ng"></span>
+                                <span class="mini-btn soon" title="OpenStack (coming soon)"><img class="logo-mono" src="assets/openstack.png" alt="OpenStack"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mini-tools">
+                        <span class="mini-tool" title="Snapshot Hunter"><i class="fas fa-clone"></i></span>
+                        <span class="mini-tool" title="Cost Explorer"><i class="fas fa-dollar-sign"></i></span>
+                        <span class="mini-tool" title="Platform Mapper (experimental)"><i class="fas fa-map"></i></span>
+                        <span class="mini-tool" title="Export"><i class="fas fa-download"></i></span>
+                        <span class="mini-tool" title="Inventory history (PostgreSQL)"><img src="assets/postgres.png" alt="PostgreSQL"></span>
+                        <span class="mini-tool" title="Scenario Builder CSV"><i class="fas fa-file-csv"></i></span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Platform Coverage -->
-        <section id="platforms" class="features">
+        <!-- Platform Coverage: Lane Tabs + Interactive Platform Matrix -->
+        <section id="platforms">
             <div class="container">
-                <h2>Platform Coverage</h2>
-                <p class="section-note">Kollect groups integrations the way the app does — Public Cloud, Cloud-Native, Data Clouds, DevOps, and Virtualization. Everything below is available today, except badges marked <span class="soon-tag soon-tag-inline">SOON</span>, which are on the roadmap.</p>
-                <div class="platform-lanes">
-                    <div class="platform-lane">
-                        <div class="platform-lane-head">
-                            <span class="lane-icon"><i class="fas fa-cloud"></i></span>
-                            <h3>Public Cloud</h3>
+                <div class="section-head">
+                    <div class="section-label">Platform Coverage</div>
+                    <h2>One tool across every lane of your stack</h2>
+                    <p>Browse the interactive matrix of all 28 integrations, or select a specific lane to compare every platform side by side.</p>
+                </div>
+
+                <div class="lane-tabs" id="laneTabs">
+                    <button class="lane-tab active" data-lane="matrix"><i class="fas fa-th"></i> Interactive Matrix</button>
+                    <button class="lane-tab" data-lane="Public Cloud"><i class="fas fa-cloud"></i> Public Cloud</button>
+                    <button class="lane-tab" data-lane="Cloud-Native"><i class="fas fa-dharmachakra"></i> Cloud-Native</button>
+                    <button class="lane-tab" data-lane="Virtualization"><i class="fas fa-server"></i> Virtualization</button>
+                    <button class="lane-tab" data-lane="DevOps"><i class="fas fa-code-branch"></i> DevOps</button>
+                    <button class="lane-tab" data-lane="Data Clouds"><i class="fas fa-database"></i> Data Clouds</button>
+                </div>
+
+                <div class="lane-view active" id="view-matrix">
+                    <div class="explorer">
+                        <div class="icon-matrix" id="iconMatrix"></div>
+                        <div class="detail-pane">
+                            <div>
+                                <div class="detail-lane" id="d-lane">Public Cloud</div>
+                                <div class="detail-header">
+                                    <h3 id="d-name">AWS</h3>
+                                    <span class="soon-pill" id="d-soon" style="display:none;">Soon</span>
+                                </div>
+                                <p id="d-desc"></p>
+                            </div>
+                            <div class="detail-hint">Click any platform tile on the left to inspect coverage.</div>
                         </div>
-                        <div class="platform-badges">
-                            <span class="platform-badge aws"><img src="assets/aws.svg" alt="AWS" class="badge-logo"> AWS</span>
-                            <span class="platform-badge azure"><img src="assets/azure.svg" alt="Azure" class="badge-logo"> Azure</span>
-                            <span class="platform-badge gcp"><img src="assets/gcp.svg" alt="GCP" class="badge-logo"> GCP</span>
-                            <span class="platform-badge oracle"><img src="assets/oracle.png" alt="Oracle Cloud" class="badge-logo"> Oracle</span>
-                            <span class="platform-badge soon"><img src="assets/cloudflare.svg" alt="Cloudflare" class="badge-logo"> Cloudflare <span class="soon-tag">SOON</span></span>
-                        </div>
-                        <ul class="lane-list">
-                            <li>AWS - around 35 services across every region: EC2, EBS, S3, RDS/Aurora, DynamoDB, EFS, FSx, EKS/ECS, Lambda, networking, IAM, Backup vaults, snapshots and AMIs</li>
-                            <li>Microsoft Azure - VMs, scale sets, AKS, disks, storage accounts and file shares, VNets, SQL servers and databases, CosmosDB, App Services, Key Vaults and snapshots</li>
-                            <li>Google Cloud - Compute, GKE, Cloud Run, Functions, disks, buckets, Filestore, Cloud SQL, BigQuery, Pub/Sub, VPCs and snapshots</li>
-                            <li>Oracle Cloud (OCI) - every subscribed region and compartment: compute instances, boot and block volumes with backup policies, volume backups, Object Storage, File Storage, Autonomous DB, DB systems, MySQL, OKE and VCNs</li>
-                            <li>Cloudflare - zones, DNS records, SSL/TLS settings, Workers/Pages, KV/R2/D1, WAF rulesets and Zero Trust tunnels (planned)</li>
-                        </ul>
                     </div>
-                    <div class="platform-lane">
-                        <div class="platform-lane-head">
-                            <span class="lane-icon"><i class="fas fa-dharmachakra"></i></span>
-                            <h3>Cloud-Native</h3>
-                        </div>
-                        <div class="platform-badges">
-                            <span class="platform-badge kubernetes"><img src="assets/kubernetes.svg" alt="Kubernetes" class="badge-logo"> Kubernetes</span>
-                            <span class="platform-badge" style="background: linear-gradient(135deg, #EE0000, #A30000);"><img src="assets/openshift.png" alt="OpenShift" class="badge-logo"> OpenShift</span>
-                            <span class="platform-badge docker"><img src="assets/docker.svg" alt="Docker" class="badge-logo"> Docker</span>
-                            <span class="platform-badge rancher"><img src="assets/rancher.svg" alt="Rancher" class="badge-logo"> Rancher</span>
-                        </div>
-                        <ul class="lane-list">
-                            <li>Kubernetes - nodes, workloads, services, ingress, network policies, storage (PV/PVC/StorageClass), volume snapshots, CRDs and KubeVirt VMs</li>
-                            <li>Red Hat OpenShift - everything above plus projects, routes, build and image configs, SCCs, operators, machine sets and OpenShift Virtualization VMs</li>
-                            <li>Docker - containers, images, volumes and networks via local CLI context/socket auto-discovery (macOS &amp; Linux) or a remote host</li>
-                            <li>SUSE Rancher - every managed cluster (provider, version, state, capacity, Harvester), nodes, projects, Rancher Apps (flags Veeam Kasten, Rancher Backups and Velero), Fleet GitRepos, cloud credential names and user counts, with optional full Kubernetes inventory per cluster via the Rancher proxy</li>
-                        </ul>
-                    </div>
-                    <div class="platform-lane">
-                        <div class="platform-lane-head">
-                            <span class="lane-icon"><i class="fas fa-database"></i></span>
-                            <h3>Data Clouds</h3>
-                        </div>
-                        <div class="platform-badges">
-                            <span class="platform-badge soon"><img src="assets/databricks.png" alt="Databricks" class="badge-logo"> Databricks <span class="soon-tag">SOON</span></span>
-                            <span class="platform-badge soon"><img src="assets/snowflake.png" alt="Snowflake" class="badge-logo"> Snowflake <span class="soon-tag">SOON</span></span>
-                            <span class="platform-badge soon"><img src="assets/fabric.png" alt="Microsoft Fabric" class="badge-logo logo-shaded"> Fabric <span class="soon-tag">SOON</span></span>
-                            <span class="platform-badge soon"><img src="assets/power.png" alt="Power Platform" class="badge-logo"> Power Platform <span class="soon-tag">SOON</span></span>
-                        </div>
-                        <ul class="lane-list">
-                            <li>Databricks - workspaces, clusters, jobs, SQL warehouses and Unity Catalog (planned)</li>
-                            <li>Snowflake - databases, schemas, tables and storage, warehouses, users and roles (planned)</li>
-                            <li>Microsoft Fabric - workspaces, capacities, lakehouses, warehouses and OneLake storage (planned)</li>
-                            <li>Microsoft Power Platform - environments, Dataverse capacity, apps and flows (planned)</li>
-                        </ul>
-                    </div>
-                    <div class="platform-lane">
-                        <div class="platform-lane-head">
-                            <span class="lane-icon"><i class="fas fa-tools"></i></span>
-                            <h3>DevOps</h3>
-                        </div>
-                        <div class="platform-badges">
-                            <span class="platform-badge terraform"><img src="assets/terraform.svg" alt="Terraform" class="badge-logo"> Terraform</span>
-                            <span class="platform-badge vault"><img src="assets/vault.png" alt="Vault" class="badge-logo"> Vault</span>
-                            <span class="platform-badge github"><img src="assets/github.png" alt="GitHub" class="badge-logo"> GitHub</span>
-                            <span class="platform-badge gitlab"><img src="assets/gitlab.png" alt="GitLab" class="badge-logo"> GitLab</span>
-                            <span class="platform-badge azure-devops"><img src="assets/azure-devops.png" alt="Azure DevOps" class="badge-logo"> Azure DevOps</span>
-                            <span class="platform-badge soon"><img src="assets/bitbucket.svg" alt="Bitbucket" class="badge-logo"> Bitbucket <span class="soon-tag">SOON</span></span>
-                            <span class="platform-badge atlassian"><img src="assets/jira.png" alt="Jira" class="badge-logo"> Jira</span>
-                            <span class="platform-badge atlassian"><img src="assets/confluence.png" alt="Confluence" class="badge-logo"> Confluence</span>
-                        </div>
-                        <ul class="lane-list">
-                            <li>Terraform state analysis (local, upload, S3, Azure Blob, GCS), with sensitive outputs redacted</li>
-                            <li>HashiCorp Vault server, replication, auth methods, secrets engines, policies, namespaces and audit devices</li>
-                            <li>GitHub repositories, branches, releases and languages, with org members, teams and collaborators</li>
-                            <li>GitLab (GitLab.com) - groups, subgroups and projects with storage statistics, branches, tags, releases, open MRs, pipelines, environments, CI/CD variable keys (never values), webhooks, members and group runners</li>
-                            <li>Azure DevOps projects, repos and pipelines, with boards, artifact feeds and governance policies</li>
-                            <li>Atlassian Jira Cloud - projects, issues, boards, sprints, workflows, schemes, Jira Service Management and the audit log</li>
-                            <li>Atlassian Confluence Cloud - spaces, pages and versions, attachments, macros, labels, permissions, whiteboards and databases</li>
-                        </ul>
-                    </div>
-                    <div class="platform-lane">
-                        <div class="platform-lane-head">
-                            <span class="lane-icon"><i class="fas fa-server"></i></span>
-                            <h3>Virtualization</h3>
-                        </div>
-                        <div class="platform-badges">
-                            <span class="platform-badge vsphere"><img src="assets/vsphere.png" alt="vSphere" class="badge-logo"> vSphere</span>
-                            <span class="platform-badge" style="background: linear-gradient(135deg, #0078D4, #005A9E);"><img src="assets/hyperv.png" alt="Hyper-V" class="badge-logo"> Hyper-V</span>
-                            <span class="platform-badge" style="background: linear-gradient(135deg, #E57000, #B35900);"><img src="assets/proxmox.png" alt="Proxmox VE" class="badge-logo"> Proxmox</span>
-                            <span class="platform-badge" style="background: linear-gradient(135deg, #024DA1, #013A7A);"><img src="assets/nutanix.png" alt="Nutanix AHV" class="badge-logo"> Nutanix</span>
-                            <span class="platform-badge hpe"><img src="assets/hpe.png" alt="HPE VM Essentials" class="badge-logo"> HPE VME</span>
-                            <span class="platform-badge" style="background: linear-gradient(135deg, #0077B6, #023E8A);"><img src="assets/xcp-ng.png" alt="XCP-ng" class="badge-logo"> XCP-ng</span>
-                            <span class="platform-badge soon"><img src="assets/openstack.png" alt="OpenStack" class="badge-logo"> OpenStack <span class="soon-tag">SOON</span></span>
-                        </div>
-                        <ul class="lane-list">
-                            <li>VMware vSphere - VMs, hosts, clusters, datacenters, datastores, networks, snapshot trees, tags and live performance metrics</li>
-                            <li>Microsoft Hyper-V - standalone hosts and failover clusters over WS-Man (NTLM or Kerberos), with checkpoints</li>
-                            <li>Proxmox VE - nodes, QEMU VMs, LXC containers, deduplicated shared storage, pools, snapshots, tags and separate host/VM capacity metrics</li>
-                            <li>Nutanix AHV - clusters, hosts, VMs, storage containers, volume groups, protection domains and snapshots</li>
-                            <li>HPE VM Essentials - via the Morpheus API on the VME Manager: clouds, clusters, hosts, VMs (discovered VMs included), datastores, networks, snapshots and backups</li>
-                            <li>XCP-ng / XenServer - pool, hosts, VMs (guest OS and IPs from guest tools), disks, storage repositories, networks, VM and disk snapshots (including CBT incremental reference points), and unattached disks over XAPI</li>
-                        </ul>
-                    </div>
+                </div>
+
+                <div class="lane-view" id="view-cards">
+                    <div class="lane-cards-grid" id="laneCardsGrid"></div>
                 </div>
             </div>
         </section>
 
-        <!-- Capabilities -->
-        <section id="capabilities" class="capabilities">
+        <!-- Beyond Inventory -->
+        <section id="capabilities">
             <div class="container">
-                <h2>Beyond Inventory</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-camera"></i></div>
+                <div class="section-head">
+                    <div class="section-label">Beyond Inventory</div>
+                    <h2>Built for analysis, not just JSON dumps</h2>
+                    <p>Built-in tools that work on live sessions, imported JSON, or PostgreSQL history.</p>
+                </div>
+                <div class="cap-split">
+                    <div class="cap-card">
+                        <div class="cap-top"><span class="cap-icon"><i class="fas fa-camera"></i></span><span class="cap-tag">--snapshots</span></div>
                         <h3>Snapshot Hunter</h3>
-                        <div class="platform-badges">
-                            <span class="platform-badge snapshots"><i class="fas fa-search"></i> Cross-platform</span>
-                        </div>
                         <p>Find snapshots across Kubernetes, the public clouds (AWS, Azure, GCP) and hypervisors (vSphere, Hyper-V, Proxmox, Nutanix), each with an age and risk rating, from a single <code>--snapshots</code> run.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="cap-card">
+                        <div class="cap-top"><span class="cap-icon"><i class="fas fa-chart-line"></i></span><span class="cap-tag">AWS · Azure · GCP</span></div>
                         <h3>Cost Explorer</h3>
-                        <div class="platform-badges">
-                            <span class="platform-badge cost"><i class="fas fa-dollar-sign"></i> AWS · Azure · GCP</span>
-                        </div>
                         <p>Consolidated AWS, Azure and GCP list-price estimates calculated directly from your loaded inventory (live session, imported JSON or PostgreSQL history), with live vs fallback rate transparency. Estimates, not billed spend.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-map"></i></div>
+                    <div class="cap-card">
+                        <div class="cap-top"><span class="cap-icon"><i class="fas fa-map"></i></span><span class="cap-tag">Experimental</span></div>
                         <h3>Platform Mapper</h3>
-                        <div class="platform-badges">
-                            <span class="platform-badge mapper"><i class="fas fa-project-diagram"></i> Experimental</span>
-                        </div>
                         <p>An interactive topology graph of whatever inventory is loaded — with dedicated rules for vSphere, Kubernetes/OpenShift and Proxmox VE, blast-radius highlighting and PNG export. Shows relationships from inventory fields, not observed traffic.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <div class="cap-card">
+                        <div class="cap-top"><span class="cap-icon"><i class="fas fa-robot"></i></span><span class="cap-tag">--mcp</span></div>
                         <h3>MCP Server</h3>
-                        <div class="platform-badges">
-                            <span class="platform-badge mcp"><i class="fas fa-bolt"></i> AI-native</span>
-                        </div>
                         <p>A native Model Context Protocol server (<code>--mcp</code>) lets Claude and other AI tools read, analyze, and search your inventory.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-file-csv"></i></div>
+                    <div class="cap-card">
+                        <div class="cap-top"><span class="cap-icon"><i class="fas fa-file-csv"></i></span><span class="cap-tag">CSV</span></div>
                         <h3>Scenario Builder Export</h3>
-                        <div class="platform-badges">
-                            <span class="platform-badge scenario"><i class="fas fa-file-export"></i> CSV</span>
-                        </div>
                         <p>Export discovered AWS, Azure, GCP, vSphere, Proxmox, Hyper-V, and Nutanix workloads to Veeam Scenario Builder CSV.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-database"></i></div>
+                    <div class="cap-card">
+                        <div class="cap-top"><span class="cap-icon"><i class="fas fa-database"></i></span><span class="cap-tag">PostgreSQL</span></div>
                         <h3>Inventory History</h3>
-                        <div class="platform-badges">
-                            <span class="platform-badge postgres"><img src="assets/postgres.png" alt="" class="badge-logo"> PostgreSQL</span>
-                        </div>
                         <p>Send your platform inventories to a PostgreSQL database (<code>KOLLECT_DATABASE_URL</code>) to store each run and reopen it later from the database. This lays the groundwork for comparing runs and drift detection.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-user-secret"></i></div>
+                    <div class="cap-card">
+                        <div class="cap-top"><span class="cap-icon"><i class="fas fa-user-secret"></i></span><span class="cap-tag">--mask</span></div>
                         <h3>Masked Exports</h3>
-                        <div class="platform-badges">
-                            <span class="platform-badge mask"><i class="fas fa-mask"></i> Share safely</span>
-                        </div>
                         <p>Replace names, network details, IDs and people with consistent pseudonyms (<code>--mask</code>) so exports can be shared. Sizing data is never masked, so Scenario Builder still works.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fab fa-docker"></i></div>
+                    <div class="cap-card">
+                        <div class="cap-top"><span class="cap-icon"><i class="fab fa-docker"></i></span><span class="cap-tag">amd64 · arm64</span></div>
                         <h3>Container Image</h3>
-                        <div class="platform-badges">
-                            <span class="platform-badge docker"><i class="fas fa-microchip"></i> amd64 · arm64</span>
-                        </div>
                         <p>Run the web interface from <code>ghcr.io/michaelcade/kollect</code> on any Linux host, including Apple Silicon and Graviton, and enter platform credentials in the browser.</p>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="cap-card">
+                        <div class="cap-top"><span class="cap-icon"><i class="fas fa-shield-alt"></i></span><span class="cap-tag">Zero CDNs</span></div>
                         <h3>Read-only and Local</h3>
-                        <div class="platform-badges">
-                            <span class="platform-badge security"><i class="fas fa-lock"></i> Secure by default</span>
-                        </div>
                         <p>Kollect only reads inventory metadata, never stores credentials, binds to localhost by default, and runs completely offline in the browser with zero external CDNs. TLS 1.2+ verification is enabled by default with custom CA bundle support (<code>--ca-cert</code> / <code>KOLLECT_CA_CERT</code>).</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Download Section -->
-        <section id="download" class="download">
+        <!-- Download & Release Notes -->
+        <section id="download">
             <div class="container">
-                <h2>Download Kollect</h2>
-                <p class="download-subtitle">A single, self-contained binary for your platform — no dependencies to install</p>
-
-                <div class="release-info" id="release-info">
-                    <div class="loading">
-                        <i class="fas fa-spinner fa-spin"></i>
-                        Loading latest release...
-                    </div>
+                <div class="section-head">
+                    <div class="section-label">Releases &amp; Binaries</div>
+                    <h2>Download Kollect</h2>
+                    <p>A single, self-contained binary for your platform — no dependencies to install.</p>
                 </div>
-
-                <div class="download-grid" id="download-grid" style="display: none;">
-                    <!-- Downloads will be populated by JavaScript -->
-                </div>
-
-                <div class="installation">
-                    <h3>Quick Installation</h3>
-                    <div class="install-tabs">
-                        <button class="tab-btn active" data-tab="linux">Linux</button>
-                        <button class="tab-btn" data-tab="macos">macOS</button>
-                        <button class="tab-btn" data-tab="windows">Windows</button>
-                        <button class="tab-btn" data-tab="docker">Docker</button>
+                <div class="release-layout">
+                    <div class="panel" id="release-notes-panel">
+                        <div class="release-badge"><i class="fas fa-tag"></i> <span id="rel-tag">Loading...</span></div>
+                        <h3 id="rel-title" style="font-size:1.15rem;">Latest Release</h3>
+                        <p id="rel-date" style="font-size:0.82rem; color:var(--text-faint);"></p>
+                        <div class="release-notes-body" id="rel-body">Fetching release notes from GitHub...</div>
                     </div>
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="linux">
-                            <pre><code># Download and make executable (amd64; use kollect-linux-arm64 for ARM)
+                    <div class="panel">
+                        <h3 style="font-size:1rem; margin-bottom:0.85rem;">Pre-built Binaries</h3>
+                        <div class="binary-grid" id="binary-grid"></div>
+                        <h3 style="font-size:1rem; margin-bottom:0.75rem;">Quick Installation</h3>
+                        <div class="install-tabs">
+                            <button class="tab-btn active" data-tab="linux">Linux</button>
+                            <button class="tab-btn" data-tab="macos">macOS</button>
+                            <button class="tab-btn" data-tab="windows">Windows</button>
+                            <button class="tab-btn" data-tab="docker">Docker</button>
+                        </div>
+                        <div class="tab-pane active" id="tab-linux"><button class="copy-btn">Copy</button><pre><code># Download and make executable (amd64; use kollect-linux-arm64 for ARM)
 curl -L -o kollect https://github.com/MichaelCade/kollect-web/releases/latest/download/kollect-linux-amd64
 chmod +x kollect
 
 # Launch the web interface
-./kollect --browser</code></pre>
-                        </div>
-                        <div class="tab-pane" id="macos">
-                            <pre><code># Apple Silicon (M1/M2/M3). For Intel Macs use kollect-darwin-amd64
+./kollect --browser</code></pre></div>
+                        <div class="tab-pane" id="tab-macos"><button class="copy-btn">Copy</button><pre><code># Apple Silicon (M1/M2/M3). For Intel Macs use kollect-darwin-amd64
 curl -L -o kollect https://github.com/MichaelCade/kollect-web/releases/latest/download/kollect-darwin-arm64
 chmod +x kollect
 
@@ -376,93 +269,199 @@ chmod +x kollect
 xattr -d com.apple.quarantine kollect 2>/dev/null || true
 
 # Launch the web interface
-./kollect --browser</code></pre>
-                        </div>
-                        <div class="tab-pane" id="windows">
-                            <pre><code># PowerShell (amd64; use kollect-windows-arm64.exe for ARM)
+./kollect --browser</code></pre></div>
+                        <div class="tab-pane" id="tab-windows"><button class="copy-btn">Copy</button><pre><code># PowerShell (amd64; use kollect-windows-arm64.exe for ARM)
 Invoke-WebRequest -Uri "https://github.com/MichaelCade/kollect-web/releases/latest/download/kollect-windows-amd64.exe" -OutFile "kollect.exe"
 
 # Launch the web interface
-.\kollect.exe --browser</code></pre>
-                        </div>
-                        <div class="tab-pane" id="docker">
-                            <pre><code># Pull and run (multi-arch: works on amd64 and arm64)
+.\kollect.exe --browser</code></pre></div>
+                        <div class="tab-pane" id="tab-docker"><button class="copy-btn">Copy</button><pre><code># Pull and run (multi-arch: works on amd64 and arm64)
 docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest
-
-# Then open http://localhost:8080 and connect to your platforms in the browser.
-# The container does NOT use your host's CLI credentials — enter them in the web
-# UI (access key/secret, service principal, service-account key, kubeconfig, or
-# host/username/password) when you connect.
 
 # Optional: inventory the host's own Docker (grants root-equivalent host access)
 docker run --rm -p 127.0.0.1:8080:8080 \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  ghcr.io/michaelcade/kollect:latest</code></pre>
-                        </div>
+  ghcr.io/michaelcade/kollect:latest</code></pre></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Documentation Section -->
-        <section id="docs" class="documentation">
+        <!-- Documentation -->
+        <section id="docs" style="border-bottom:none;">
             <div class="container">
-                <h2>Documentation</h2>
+                <div class="section-head">
+                    <div class="section-label">Documentation</div>
+                    <h2>Everything you need to get started</h2>
+                </div>
                 <div class="docs-grid">
-                    <a href="docs/getting-started.html" class="doc-card">
-                        <div class="doc-icon">
-                            <i class="fas fa-play"></i>
-                        </div>
-                        <h3>Getting Started</h3>
-                        <p>Download, run, and see your first inventory in minutes</p>
-                    </a>
-                    <a href="docs/configuration.html" class="doc-card">
-                        <div class="doc-icon">
-                            <i class="fas fa-cog"></i>
-                        </div>
-                        <h3>Configuration</h3>
-                        <p>Every flag and environment variable, per platform</p>
-                    </a>
-                    <a href="docs/api.html" class="doc-card">
-                        <div class="doc-icon">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <h3>API Reference</h3>
-                        <p>The local REST API endpoints and data formats</p>
-                    </a>
-                    <a href="docs/troubleshooting.html" class="doc-card">
-                        <div class="doc-icon">
-                            <i class="fas fa-wrench"></i>
-                        </div>
-                        <h3>Troubleshooting</h3>
-                        <p>Common connection issues and how to fix them</p>
-                    </a>
+                    <a href="docs/getting-started.html" class="doc-card"><i class="fas fa-play"></i><h3>Getting Started</h3><p>Download, run, and see your first inventory in minutes</p></a>
+                    <a href="docs/configuration.html" class="doc-card"><i class="fas fa-cog"></i><h3>Configuration</h3><p>Every flag and environment variable, per platform</p></a>
+                    <a href="docs/api.html" class="doc-card"><i class="fas fa-code"></i><h3>API Reference</h3><p>The local REST API endpoints and data formats</p></a>
+                    <a href="docs/troubleshooting.html" class="doc-card"><i class="fas fa-wrench"></i><h3>Troubleshooting</h3><p>Common connection issues and how to fix them</p></a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <img src="assets/Kollect.png" class="site-logo" data-logo-light="assets/Kollect.png" data-logo-dark="assets/dark_Kollect.png" alt="Kollect" style="height: 24px; margin-right: 8px;">
-                    <span>Kollect</span>
-                </div>
-                <div class="footer-links">
-                    <a href="https://github.com/MichaelCade/kollect-web">GitHub</a>
-                    <a href="docs/getting-started.html">Documentation</a>
-                    <a href="stats.html">Stats</a>
-                    <a href="#download">Download</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Kollect. Open source infrastructure discovery tool.</p>
+    <footer>
+        <div class="container footer-row">
+            <span>&copy; 2026 Kollect. Open source infrastructure discovery tool.</span>
+            <div class="footer-links">
+                <a href="https://github.com/MichaelCade/kollect-web">GitHub</a>
+                <a href="docs/getting-started.html">Documentation</a>
+                <a href="stats.html">Stats</a>
+                <a href="#download">Download</a>
             </div>
         </div>
     </footer>
 
     <script src="assets/theme.js"></script>
-    <script src="assets/script.js"></script>
+    <script>
+        // Interactive Platform Matrix
+        const platforms = [
+            { lane: 'Public Cloud', name: 'AWS', icon: 'assets/aws.svg', desc: 'Around 35 services across every region: EC2, EBS, S3, RDS/Aurora, DynamoDB, EFS, FSx, EKS/ECS, Lambda, networking, IAM, Backup vaults, snapshots and AMIs.' },
+            { lane: 'Public Cloud', name: 'Azure', icon: 'assets/azure.svg', desc: 'VMs, scale sets, AKS, disks, storage accounts and file shares, VNets, SQL servers and databases, CosmosDB, App Services, Key Vaults and snapshots.' },
+            { lane: 'Public Cloud', name: 'Google Cloud', icon: 'assets/gcp.svg', desc: 'Compute, GKE, Cloud Run, Functions, disks, buckets, Filestore, Cloud SQL, BigQuery, Pub/Sub, VPCs and snapshots.' },
+            { lane: 'Public Cloud', name: 'Oracle Cloud', icon: 'assets/oracle.png', desc: 'Every subscribed region and compartment: compute instances, boot and block volumes with backup policies, volume backups, Object Storage, File Storage, Autonomous DB, DB systems, MySQL, OKE and VCNs.' },
+            { lane: 'Public Cloud', name: 'Cloudflare', icon: 'assets/cloudflare.svg', mono: true, soon: true, desc: 'Zones, DNS records, SSL/TLS settings, Workers/Pages, KV/R2/D1, WAF rulesets and Zero Trust tunnels (planned).' },
+            { lane: 'Cloud-Native', name: 'Kubernetes', icon: 'assets/kubernetes.svg', desc: 'Nodes, workloads, services, ingress, network policies, storage (PV/PVC/StorageClass), volume snapshots, CRDs and KubeVirt VMs.' },
+            { lane: 'Cloud-Native', name: 'OpenShift', icon: 'assets/openshift.png', desc: 'Everything in Kubernetes plus projects, routes, build and image configs, SCCs, operators, machine sets and OpenShift Virtualization VMs.' },
+            { lane: 'Cloud-Native', name: 'SUSE Rancher', icon: 'assets/rancher.svg', mono: true, desc: 'Every managed cluster (provider, version, state, capacity, Harvester), nodes, projects, Rancher Apps (flags Veeam Kasten, Rancher Backups and Velero), Fleet GitRepos, cloud credential names and user counts, with optional full Kubernetes inventory per cluster via the Rancher proxy.' },
+            { lane: 'Cloud-Native', name: 'Docker', icon: 'assets/docker.svg', desc: 'Containers, images, volumes and networks via local CLI context/socket auto-discovery (macOS & Linux) or a remote host.' },
+            { lane: 'Data Clouds', name: 'Databricks', icon: 'assets/databricks.png', mono: true, soon: true, desc: 'Workspaces, clusters, jobs, SQL warehouses and Unity Catalog (planned).' },
+            { lane: 'Data Clouds', name: 'Snowflake', icon: 'assets/snowflake.png', mono: true, soon: true, desc: 'Databases, schemas, tables and storage, warehouses, users and roles (planned).' },
+            { lane: 'Data Clouds', name: 'Microsoft Fabric', icon: 'assets/fabric.png', shaded: true, soon: true, desc: 'Workspaces, capacities, lakehouses, warehouses and OneLake storage (planned).' },
+            { lane: 'Data Clouds', name: 'Power Platform', icon: 'assets/power.png', mono: true, soon: true, desc: 'Environments, Dataverse capacity, apps and flows (planned).' },
+            { lane: 'DevOps', name: 'Terraform', icon: 'assets/terraform.svg', desc: 'State analysis (local, upload, S3, Azure Blob, GCS), with sensitive outputs redacted.' },
+            { lane: 'DevOps', name: 'Vault', icon: 'assets/vault.png', desc: 'HashiCorp Vault server, replication, auth methods, secrets engines, policies, namespaces and audit devices.' },
+            { lane: 'DevOps', name: 'GitHub', icon: 'assets/github.png', desc: 'Repositories, branches, releases and languages, with org members, teams and collaborators.' },
+            { lane: 'DevOps', name: 'GitLab', icon: 'assets/gitlab.png', mono: true, desc: 'GitLab.com groups, subgroups and projects with storage statistics, branches, tags, releases, open MRs, pipelines, environments, CI/CD variable keys (never values), webhooks, members and group runners.' },
+            { lane: 'DevOps', name: 'Azure DevOps', icon: 'assets/azure-devops.png', desc: 'Projects, repos and pipelines, with boards, artifact feeds and governance policies.' },
+            { lane: 'DevOps', name: 'Bitbucket', icon: 'assets/bitbucket.svg', mono: true, soon: true, desc: 'Atlassian Bitbucket Cloud workspaces, repositories, branches and pipelines (planned).' },
+            { lane: 'DevOps', name: 'Jira', icon: 'assets/jira.png', desc: 'Atlassian Jira Cloud projects, issues, boards, sprints, workflows, schemes, Jira Service Management and the audit log.' },
+            { lane: 'DevOps', name: 'Confluence', icon: 'assets/confluence.png', desc: 'Atlassian Confluence Cloud spaces, pages and versions, attachments, macros, labels, permissions, whiteboards and databases.' },
+            { lane: 'Virtualization', name: 'VMware vSphere', icon: 'assets/vsphere.png', desc: 'VMs, hosts, clusters, datacenters, datastores, networks, snapshot trees, tags and live performance metrics.' },
+            { lane: 'Virtualization', name: 'Hyper-V', icon: 'assets/hyperv.png', desc: 'Standalone hosts and failover clusters over WS-Man (NTLM or Kerberos), with checkpoints.' },
+            { lane: 'Virtualization', name: 'Proxmox VE', icon: 'assets/proxmox.png', desc: 'Nodes, QEMU VMs, LXC containers, deduplicated shared storage, pools, snapshots, tags and separate host/VM capacity metrics.' },
+            { lane: 'Virtualization', name: 'Nutanix AHV', icon: 'assets/nutanix.png', desc: 'Clusters, hosts, VMs, storage containers, volume groups, protection domains and snapshots.' },
+            { lane: 'Virtualization', name: 'HPE VME', icon: 'assets/hpe.png', desc: 'HPE VM Essentials via the Morpheus API on the VME Manager: clouds, clusters, hosts, VMs (discovered VMs included), datastores, networks, snapshots and backups.' },
+            { lane: 'Virtualization', name: 'XCP-ng', icon: 'assets/xcp-ng.png', desc: 'Pool, hosts, VMs (guest OS and IPs from guest tools), disks, storage repositories, networks, VM and disk snapshots (including CBT incremental reference points), and unattached disks over XAPI.' },
+            { lane: 'Virtualization', name: 'OpenStack', icon: 'assets/openstack.png', mono: true, soon: true, desc: 'Compute instances, block storage, networking and project discovery across OpenStack clouds (planned).' }
+        ];
+
+        const matrix = document.getElementById('iconMatrix');
+        function selectPlat(i) {
+            const p = platforms[i];
+            document.getElementById('d-lane').textContent = p.lane;
+            document.getElementById('d-name').textContent = p.name;
+            document.getElementById('d-soon').style.display = p.soon ? 'inline-block' : 'none';
+            document.getElementById('d-desc').textContent = p.desc;
+            document.querySelectorAll('.plat-pick').forEach((el, idx) => el.classList.toggle('active', idx === i));
+        }
+        platforms.forEach((p, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'plat-pick' + (i === 0 ? ' active' : '') + (p.soon ? ' is-soon' : '');
+            const cls = p.mono ? 'logo-mono' : (p.shaded ? 'logo-shaded' : '');
+            btn.innerHTML = `<img src="${p.icon}" class="${cls}" alt=""> ${p.name}` + (p.soon ? ' <span class="soon-pill">Soon</span>' : '');
+            btn.onclick = () => selectPlat(i);
+            matrix.appendChild(btn);
+        });
+        selectPlat(0);
+
+        // Lane tabs: switch between Interactive Matrix and per-lane card grids
+        const viewMatrix = document.getElementById('view-matrix');
+        const viewCards = document.getElementById('view-cards');
+        const laneCardsGrid = document.getElementById('laneCardsGrid');
+
+        document.querySelectorAll('.lane-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.lane-tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const lane = btn.dataset.lane;
+                if (lane === 'matrix') {
+                    viewCards.classList.remove('active');
+                    viewMatrix.classList.add('active');
+                } else {
+                    const items = platforms.filter(p => p.lane === lane);
+                    laneCardsGrid.innerHTML = items.map(p => {
+                        const cls = p.mono ? 'logo-mono' : (p.shaded ? 'logo-shaded' : '');
+                        const soon = p.soon ? '<span class="soon-pill">Soon</span>' : '';
+                        return `<div class="plat-card">
+                            <div class="plat-card-head">
+                                <span class="plat-name"><span class="plat-icon"><img src="${p.icon}" class="${cls}" alt=""></span>${p.name}</span>
+                                ${soon}
+                            </div>
+                            <p>${p.desc}</p>
+                        </div>`;
+                    }).join('');
+                    viewMatrix.classList.remove('active');
+                    viewCards.classList.add('active');
+                }
+            });
+        });
+
+        // Install tabs & copy
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const code = btn.nextElementSibling.innerText;
+                navigator.clipboard.writeText(code);
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 1500);
+            });
+        });
+
+        // Live GitHub release + cached fallback
+        function renderRelease(tag, date, body, assets) {
+            document.getElementById('rel-tag').textContent = tag;
+            document.getElementById('rel-title').textContent = 'Latest Release: ' + tag;
+            document.getElementById('rel-date').textContent = date;
+            document.getElementById('rel-body').innerHTML = body
+                .replace(/^### (.*$)/gim, '<h4>$1</h4>')
+                .replace(/^## (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^\* (.*$)/gim, '<li>$1</li>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\n/g, '<br>');
+            document.getElementById('binary-grid').innerHTML = assets.map(a => {
+                const mb = (a.size / (1024 * 1024)).toFixed(0) + ' MB';
+                const label = a.name.replace('kollect-', '').replace('.exe', '');
+                return `<a class="binary-item" href="${a.browser_download_url}">
+                    <div><div style="font-weight:600;font-size:0.85rem;">${label}</div><div class="binary-meta">${a.name}</div></div>
+                    <div class="binary-meta">${mb} <i class="fas fa-download" style="margin-left:4px;color:var(--accent);"></i></div>
+                </a>`;
+            }).join('');
+        }
+
+        fetch('https://api.github.com/repos/MichaelCade/kollect-web/releases/latest')
+            .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+            .then(rel => renderRelease(
+                rel.tag_name,
+                'Released on ' + new Date(rel.published_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                rel.body || '',
+                rel.assets || []
+            ))
+            .catch(() => {
+                const v = '0.1.30', base = `https://github.com/MichaelCade/kollect-web/releases/download/${v}`;
+                renderRelease(v, 'Released on December 16, 2026 (cached)', 'The latest Kollect build with the newest platform integrations and fixes.', [
+                    { name: 'kollect-darwin-amd64', size: 193655488, browser_download_url: `${base}/kollect-darwin-amd64` },
+                    { name: 'kollect-darwin-arm64', size: 184364626, browser_download_url: `${base}/kollect-darwin-arm64` },
+                    { name: 'kollect-linux-386', size: 187795875, browser_download_url: `${base}/kollect-linux-386` },
+                    { name: 'kollect-linux-amd64', size: 187085677, browser_download_url: `${base}/kollect-linux-amd64` },
+                    { name: 'kollect-linux-arm64', size: 176196097, browser_download_url: `${base}/kollect-linux-arm64` },
+                    { name: 'kollect-windows-386.exe', size: 191882752, browser_download_url: `${base}/kollect-windows-386.exe` },
+                    { name: 'kollect-windows-amd64.exe', size: 188840448, browser_download_url: `${base}/kollect-windows-amd64.exe` },
+                    { name: 'kollect-windows-arm64.exe', size: 176496640, browser_download_url: `${base}/kollect-windows-arm64.exe` }
+                ]);
+            });
+    </script>
 </body>
 </html>
