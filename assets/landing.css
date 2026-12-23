@@ -100,7 +100,7 @@ code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, 
     text-decoration: none;
 }
 
-.nav-brand img { height: 26px; }
+.nav-brand img { height: 32px; width: auto; }
 
 .nav-links {
     display: flex;
