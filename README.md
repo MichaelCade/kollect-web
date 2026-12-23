@@ -54,7 +54,7 @@ Grouped the way the app presents them:
 - **Cloud-Native** — Kubernetes (including KubeVirt VMs), Red Hat OpenShift, Docker, SUSE Rancher
 - **Data Clouds** — coming soon: Databricks, Snowflake, Microsoft Fabric, Microsoft Power Platform
 - **DevOps** — Terraform, HashiCorp Vault, GitHub, GitLab (GitLab.com), Azure DevOps, Atlassian Jira Cloud, Atlassian Confluence Cloud (Bitbucket Cloud coming soon)
-- **Virtualization** — VMware vSphere, Microsoft Hyper-V, Proxmox VE, Nutanix AHV, HPE VM Essentials (XCP-ng, OpenStack coming soon)
+- **Virtualization** — VMware vSphere, Microsoft Hyper-V, Proxmox VE, Nutanix AHV, HPE VM Essentials, XCP-ng (OpenStack coming soon)
 
 Plus cross-cutting capabilities: an **offline/air-gapped web UI** (zero external CDNs), **TLS 1.2+ with custom CA support (`--ca-cert`)**, **Snapshot Hunter**, **Cost Explorer** (estimates from loaded inventory), **Platform Mapper** (experimental), a native **MCP server** for AI tools, **Veeam Scenario Builder** CSV export, **masked exports**, and optional **PostgreSQL inventory history**.
 
