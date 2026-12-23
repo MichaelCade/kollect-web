@@ -26,6 +26,14 @@
       {
         "name": "kollect-windows-386.exe",
         "downloads": 0
+      },
+      {
+        "name": "kollect-windows-amd64.exe",
+        "downloads": 0
+      },
+      {
+        "name": "kollect-windows-arm64.exe",
+        "downloads": 0
       }
     ]
   },
