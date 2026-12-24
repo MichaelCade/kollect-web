@@ -5,35 +5,35 @@
     "assets": [
       {
         "name": "kollect-darwin-amd64",
-        "downloads": 0
+        "downloads": 1
       },
       {
         "name": "kollect-darwin-arm64",
-        "downloads": 0
+        "downloads": 3
       },
       {
         "name": "kollect-linux-386",
-        "downloads": 0
+        "downloads": 1
       },
       {
         "name": "kollect-linux-amd64",
-        "downloads": 0
+        "downloads": 1
       },
       {
         "name": "kollect-linux-arm64",
-        "downloads": 0
+        "downloads": 1
       },
       {
         "name": "kollect-windows-386.exe",
-        "downloads": 0
+        "downloads": 1
       },
       {
         "name": "kollect-windows-amd64.exe",
-        "downloads": 0
+        "downloads": 1
       },
       {
         "name": "kollect-windows-arm64.exe",
-        "downloads": 0
+        "downloads": 1
       }
     ]
   },
@@ -1187,11 +1187,11 @@
       },
       {
         "name": "kollect-darwin-arm64",
-        "downloads": 24
+        "downloads": 25
       },
       {
         "name": "kollect-linux-386",
-        "downloads": 18
+        "downloads": 19
       },
       {
         "name": "kollect-linux-amd64",
