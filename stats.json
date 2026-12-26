@@ -1183,15 +1183,15 @@
     "assets": [
       {
         "name": "kollect-darwin-amd64",
-        "downloads": 20
+        "downloads": 21
       },
       {
         "name": "kollect-darwin-arm64",
-        "downloads": 25
+        "downloads": 26
       },
       {
         "name": "kollect-linux-386",
-        "downloads": 19
+        "downloads": 20
       },
       {
         "name": "kollect-linux-amd64",
