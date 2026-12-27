@@ -73,7 +73,7 @@
                                 <span class="mini-btn" title="Azure"><img src="assets/azure.svg" alt="Azure"></span>
                                 <span class="mini-btn" title="Google Cloud"><img src="assets/gcp.svg" alt="Google Cloud"></span>
                                 <span class="mini-btn" title="Oracle Cloud"><img src="assets/oracle.png" alt="Oracle Cloud"></span>
-                                <span class="mini-btn soon" title="Cloudflare (coming soon)"><img class="logo-mono" src="assets/cloudflare.svg" alt="Cloudflare"></span>
+                                <span class="mini-btn" title="Cloudflare"><img class="logo-mono" src="assets/cloudflare.svg" alt="Cloudflare"></span>
                             </div>
                         </div>
                         <div class="mini-lane">
@@ -88,8 +88,8 @@
                         <div class="mini-lane">
                             <div class="mini-lane-label">Data Clouds</div>
                             <div class="mini-buttons">
-                                <span class="mini-btn soon" title="Databricks (coming soon)"><img class="logo-mono" src="assets/databricks.png" alt="Databricks"></span>
-                                <span class="mini-btn soon" title="Snowflake (coming soon)"><img class="logo-mono" src="assets/snowflake.png" alt="Snowflake"></span>
+                                <span class="mini-btn" title="Databricks"><img class="logo-mono" src="assets/databricks.png" alt="Databricks"></span>
+                                <span class="mini-btn" title="Snowflake"><img class="logo-mono" src="assets/snowflake.png" alt="Snowflake"></span>
                                 <span class="mini-btn soon" title="Microsoft Fabric (coming soon)"><img class="logo-shaded" src="assets/fabric.png" alt="Microsoft Fabric"></span>
                                 <span class="mini-btn soon" title="Microsoft Power Platform (coming soon)"><img class="logo-mono" src="assets/power.png" alt="Power Platform"></span>
                             </div>
@@ -102,7 +102,7 @@
                                 <span class="mini-btn" title="GitHub"><img src="assets/github.png" alt="GitHub"></span>
                                 <span class="mini-btn" title="GitLab (GitLab.com)"><img class="logo-mono" src="assets/gitlab.png" alt="GitLab"></span>
                                 <span class="mini-btn" title="Azure DevOps"><img src="assets/azure-devops.png" alt="Azure DevOps"></span>
-                                <span class="mini-btn soon" title="Atlassian Bitbucket Cloud (coming soon)"><img class="logo-mono" src="assets/bitbucket.svg" alt="Bitbucket"></span>
+                                <span class="mini-btn" title="Atlassian Bitbucket Cloud"><img class="logo-mono" src="assets/bitbucket.svg" alt="Bitbucket"></span>
                                 <span class="mini-btn" title="Atlassian Jira"><img src="assets/jira.png" alt="Jira"></span>
                                 <span class="mini-btn" title="Atlassian Confluence"><img src="assets/confluence.png" alt="Confluence"></span>
                             </div>
@@ -116,7 +116,7 @@
                                 <span class="mini-btn" title="Nutanix AHV"><img src="assets/nutanix.png" alt="Nutanix AHV"></span>
                                 <span class="mini-btn" title="HPE VM Essentials"><img src="assets/hpe.png" alt="HPE VM Essentials"></span>
                                 <span class="mini-btn" title="XCP-ng"><img src="assets/xcp-ng.png" alt="XCP-ng"></span>
-                                <span class="mini-btn soon" title="OpenStack (coming soon)"><img class="logo-mono" src="assets/openstack.png" alt="OpenStack"></span>
+                                <span class="mini-btn" title="OpenStack"><img class="logo-mono" src="assets/openstack.png" alt="OpenStack"></span>
                             </div>
                         </div>
                     </div>
@@ -325,13 +325,13 @@ docker run --rm -p 127.0.0.1:8080:8080 \
             { lane: 'Public Cloud', name: 'Azure', icon: 'assets/azure.svg', desc: 'VMs, scale sets, AKS, disks, storage accounts and file shares, VNets, SQL servers and databases, CosmosDB, App Services, Key Vaults and snapshots.' },
             { lane: 'Public Cloud', name: 'Google Cloud', icon: 'assets/gcp.svg', desc: 'Compute, GKE, Cloud Run, Functions, disks, buckets, Filestore, Cloud SQL, BigQuery, Pub/Sub, VPCs and snapshots.' },
             { lane: 'Public Cloud', name: 'Oracle Cloud', icon: 'assets/oracle.png', desc: 'Every subscribed region and compartment: compute instances, boot and block volumes with backup policies, volume backups, Object Storage, File Storage, Autonomous DB, DB systems, MySQL, OKE and VCNs.' },
-            { lane: 'Public Cloud', name: 'Cloudflare', icon: 'assets/cloudflare.svg', mono: true, soon: true, desc: 'Zones, DNS records, SSL/TLS settings, Workers/Pages, KV/R2/D1, WAF rulesets and Zero Trust tunnels (planned).' },
+            { lane: 'Public Cloud', name: 'Cloudflare', icon: 'assets/cloudflare.svg', mono: true, desc: 'Zones, DNS records, SSL/TLS settings, Workers/Pages, KV/R2/D1, WAF rulesets and Zero Trust tunnels.' },
             { lane: 'Cloud-Native', name: 'Kubernetes', icon: 'assets/kubernetes.svg', desc: 'Nodes, workloads, services, ingress, network policies, storage (PV/PVC/StorageClass), volume snapshots, CRDs and KubeVirt VMs.' },
             { lane: 'Cloud-Native', name: 'OpenShift', icon: 'assets/openshift.png', desc: 'Everything in Kubernetes plus projects, routes, build and image configs, SCCs, operators, machine sets and OpenShift Virtualization VMs.' },
             { lane: 'Cloud-Native', name: 'SUSE Rancher', icon: 'assets/rancher.svg', mono: true, desc: 'Every managed cluster (provider, version, state, capacity, Harvester), nodes, projects, Rancher Apps (flags Veeam Kasten, Rancher Backups and Velero), Fleet GitRepos, cloud credential names and user counts, with optional full Kubernetes inventory per cluster via the Rancher proxy.' },
             { lane: 'Cloud-Native', name: 'Docker', icon: 'assets/docker.svg', desc: 'Containers, images, volumes and networks via local CLI context/socket auto-discovery (macOS & Linux) or a remote host.' },
-            { lane: 'Data Clouds', name: 'Databricks', icon: 'assets/databricks.png', mono: true, soon: true, desc: 'Workspaces, clusters, jobs, SQL warehouses and Unity Catalog (planned).' },
-            { lane: 'Data Clouds', name: 'Snowflake', icon: 'assets/snowflake.png', mono: true, soon: true, desc: 'Databases, schemas, tables and storage, warehouses, users and roles (planned).' },
+            { lane: 'Data Clouds', name: 'Databricks', icon: 'assets/databricks.png', mono: true, desc: 'Workspaces, clusters, jobs, SQL warehouses and Unity Catalog.' },
+            { lane: 'Data Clouds', name: 'Snowflake', icon: 'assets/snowflake.png', mono: true, desc: 'Databases, schemas, tables and storage, warehouses, users and roles.' },
             { lane: 'Data Clouds', name: 'Microsoft Fabric', icon: 'assets/fabric.png', shaded: true, soon: true, desc: 'Workspaces, capacities, lakehouses, warehouses and OneLake storage (planned).' },
             { lane: 'Data Clouds', name: 'Power Platform', icon: 'assets/power.png', mono: true, soon: true, desc: 'Environments, Dataverse capacity, apps and flows (planned).' },
             { lane: 'DevOps', name: 'Terraform', icon: 'assets/terraform.svg', desc: 'State analysis (local, upload, S3, Azure Blob, GCS), with sensitive outputs redacted.' },
@@ -339,7 +339,7 @@ docker run --rm -p 127.0.0.1:8080:8080 \
             { lane: 'DevOps', name: 'GitHub', icon: 'assets/github.png', desc: 'Repositories, branches, releases and languages, with org members, teams and collaborators.' },
             { lane: 'DevOps', name: 'GitLab', icon: 'assets/gitlab.png', mono: true, desc: 'GitLab.com groups, subgroups and projects with storage statistics, branches, tags, releases, open MRs, pipelines, environments, CI/CD variable keys (never values), webhooks, members and group runners.' },
             { lane: 'DevOps', name: 'Azure DevOps', icon: 'assets/azure-devops.png', desc: 'Projects, repos and pipelines, with boards, artifact feeds and governance policies.' },
-            { lane: 'DevOps', name: 'Bitbucket', icon: 'assets/bitbucket.svg', mono: true, soon: true, desc: 'Atlassian Bitbucket Cloud workspaces, repositories, branches and pipelines (planned).' },
+            { lane: 'DevOps', name: 'Bitbucket', icon: 'assets/bitbucket.svg', mono: true, desc: 'Atlassian Bitbucket Cloud workspaces, repositories, branches and pipelines.' },
             { lane: 'DevOps', name: 'Jira', icon: 'assets/jira.png', desc: 'Atlassian Jira Cloud projects, issues, boards, sprints, workflows, schemes, Jira Service Management and the audit log.' },
             { lane: 'DevOps', name: 'Confluence', icon: 'assets/confluence.png', desc: 'Atlassian Confluence Cloud spaces, pages and versions, attachments, macros, labels, permissions, whiteboards and databases.' },
             { lane: 'Virtualization', name: 'VMware vSphere', icon: 'assets/vsphere.png', desc: 'VMs, hosts, clusters, datacenters, datastores, networks, snapshot trees, tags and live performance metrics.' },
@@ -348,7 +348,7 @@ docker run --rm -p 127.0.0.1:8080:8080 \
             { lane: 'Virtualization', name: 'Nutanix AHV', icon: 'assets/nutanix.png', desc: 'Clusters, hosts, VMs, storage containers, volume groups, protection domains and snapshots.' },
             { lane: 'Virtualization', name: 'HPE VME', icon: 'assets/hpe.png', desc: 'HPE VM Essentials via the Morpheus API on the VME Manager: clouds, clusters, hosts, VMs (discovered VMs included), datastores, networks, snapshots and backups.' },
             { lane: 'Virtualization', name: 'XCP-ng', icon: 'assets/xcp-ng.png', desc: 'Pool, hosts, VMs (guest OS and IPs from guest tools), disks, storage repositories, networks, VM and disk snapshots (including CBT incremental reference points), and unattached disks over XAPI.' },
-            { lane: 'Virtualization', name: 'OpenStack', icon: 'assets/openstack.png', mono: true, soon: true, desc: 'Compute instances, block storage, networking and project discovery across OpenStack clouds (planned).' }
+            { lane: 'Virtualization', name: 'OpenStack', icon: 'assets/openstack.png', mono: true, desc: 'Compute instances, block storage, networking and project discovery across OpenStack clouds.' }
         ];
 
         const matrix = document.getElementById('iconMatrix');
