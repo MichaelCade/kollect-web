@@ -277,6 +277,44 @@ export VAULT_TOKEN="s.abc123..."
             </ol>
         </div>
 
+        <h3>OpenStack</h3>
+        <div class="warning">
+            <p><strong>Keystone authenticates, but service catalog endpoints fail with <code>no such host</code> or TLS errors.</strong></p>
+            <ol>
+                <li>You can pass either the Keystone v3 URL (<code>https://cloud:5000/v3</code>) or the Horizon URL (<code>http://192.168.1.10/</code>). Keystone then returns the public service catalog URLs for Nova, Cinder, Glance, and Neutron.</li>
+                <li>If your OpenStack catalog uses a <code>*.local</code> domain (e.g. <code>openstack-vip.example.local</code>) on macOS, macOS sends <code>.local</code> to mDNS instead of your DNS server. Add a scoped resolver file (<code>/etc/resolver/example.local</code> with <code>nameserver &lt;your-dns-ip&gt;</code>) without changing your system DNS.</li>
+                <li>For lab self-signed HTTPS endpoints, pass <code>--openstack-insecure</code> (<code>OS_INSECURE=true</code>) or <code>--ca-cert /path/to/ca.pem</code>.</li>
+            </ol>
+        </div>
+
+        <h3>Cloudflare, SUSE Rancher &amp; XCP-ng</h3>
+        <div class="warning">
+            <p><strong>Common setup issues:</strong></p>
+            <ul>
+                <li><strong>Cloudflare:</strong> Create a scoped API Token with Read permissions for Zones, DNS, SSL, Workers/R2/D1, and Zero Trust. Global API Keys are not used. Set <code>CLOUDFLARE_ACCOUNT_ID</code> if your token spans multiple accounts.</li>
+                <li><strong>SUSE Rancher:</strong> Create an API key under <em>Account &amp; API Keys</em> with <strong>no scope</strong>. If <code>--rancher-deep</code> fails on a downstream cluster, check that your user has read access to that cluster's proxy endpoint.</li>
+                <li><strong>XCP-ng / XenServer:</strong> Pointing at a pool member automatically redirects to the pool master. Use <code>--xcpng-insecure</code> or <code>--ca-cert</code> for self-signed XAPI certificates.</li>
+            </ul>
+        </div>
+
+        <h3>Databricks, Snowflake &amp; Bitbucket Cloud</h3>
+        <div class="warning">
+            <p><strong>Authentication &amp; permissions:</strong></p>
+            <ul>
+                <li><strong>Databricks</strong> <em>(Experimental)</em>: Use a workspace URL (<code>https://adb-...</code>) with a PAT (<code>DATABRICKS_TOKEN</code>) or OAuth M2M service principal credentials.</li>
+                <li><strong>Snowflake</strong> <em>(Experimental)</em>: Use <code>org-account</code> format for <code>SNOWFLAKE_ACCOUNT</code> with a Programmatic Access Token or RSA key-pair JWT (<code>--snowflake-private-key</code>).</li>
+                <li><strong>Bitbucket Cloud:</strong> Reuses <code>ATLASSIAN_EMAIL</code> + <code>ATLASSIAN_API_TOKEN</code> (or a Workspace Access Token) and requires <code>--bitbucket-workspace</code> / <code>BITBUCKET_WORKSPACE</code>.</li>
+            </ul>
+        </div>
+
+        <h3>Custom CA certificates &amp; local credential scanning</h3>
+        <div class="info">
+            <ul>
+                <li>For internal/enterprise CAs, pass <code>--ca-cert /path/to/ca.pem</code> (or <code>KOLLECT_CA_CERT</code>) instead of disabling TLS verification.</li>
+                <li>To prevent Kollect from picking up local CLI tokens/configs automatically, pass <code>--scan-local-creds=false</code> (or <code>KOLLECT_SCAN_LOCAL_CREDS=false</code>).</li>
+            </ul>
+        </div>
+
         <h3>PostgreSQL inventory history</h3>
         <div class="warning">
             <p><strong>"Warning: inventory history disabled for this run".</strong></p>
@@ -332,8 +370,8 @@ curl http://localhost:8080/api/check-credentials</code></pre></div>
 
         <h3>Community support</h3>
         <ul>
-            <li><a href="https://github.com/MichaelCade/kollect/issues" target="_blank">GitHub Issues</a> — report bugs and request features</li>
-            <li><a href="https://github.com/MichaelCade/kollect" target="_blank">Project repository</a> — README and roadmap</li>
+            <li><a href="https://github.com/MichaelCade/kollect-web/issues" target="_blank">GitHub Issues</a> — report bugs and request features</li>
+            <li><a href="https://github.com/MichaelCade/kollect-web" target="_blank">Project repository</a> — releases and documentation</li>
         </ul>
 
         <div class="doc-footer">

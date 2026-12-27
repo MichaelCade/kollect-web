@@ -127,7 +127,7 @@
                 <tr><th>Flag</th><th>Description</th><th>Example</th></tr>
             </thead>
             <tbody>
-                <tr><td><code>--inventory</code></td><td>Type of inventory to collect (<code>all</code>, <code>kubernetes</code>, <code>openshift</code>, <code>aws</code>, <code>azure</code>, <code>gcp</code>, <code>oci</code>, <code>terraform</code>, <code>vault</code>, <code>docker</code>, <code>vsphere</code>, <code>proxmox</code>, <code>hyperv</code>, <code>nutanix</code>, <code>hpevme</code>, <code>github</code>, <code>gitlab</code>, <code>azuredevops</code>, <code>jira</code>, <code>confluence</code>)</td><td><code>--inventory aws</code></td></tr>
+                <tr><td><code>--inventory</code></td><td>Type of inventory to collect (<code>all</code>, <code>kubernetes</code>, <code>openshift</code>, <code>rancher</code>, <code>docker</code>, <code>aws</code>, <code>azure</code>, <code>gcp</code>, <code>oci</code>, <code>cloudflare</code>, <code>terraform</code>, <code>vault</code>, <code>vsphere</code>, <code>proxmox</code>, <code>hyperv</code>, <code>nutanix</code>, <code>hpevme</code>, <code>xcpng</code>, <code>openstack</code>, <code>databricks</code>, <code>snowflake</code>, <code>github</code>, <code>gitlab</code>, <code>azuredevops</code>, <code>jira</code>, <code>confluence</code>, <code>bitbucket</code>)</td><td><code>--inventory aws</code></td></tr>
                 <tr><td><code>--browser</code></td><td>Open the web interface (can be used alone to import data)</td><td><code>--browser</code></td></tr>
                 <tr><td><code>--snapshots</code></td><td>Collect snapshots from all available platforms</td><td><code>--snapshots</code></td></tr>
                 <tr><td><code>--mcp</code></td><td>Start the MCP (Model Context Protocol) server</td><td><code>--mcp</code></td></tr>
@@ -141,6 +141,7 @@
                 <tr><td><code>--scenario-group</code></td><td>Group all workloads into one summary row per sheet in the CSV export</td><td><code>--scenario-group</code></td></tr>
                 <tr><td><code>--mask</code></td><td>Mask sensitive data in exports (<code>--output</code>, stdout, <code>--scenario-csv</code>) with consistent pseudonyms: any of <code>names</code>, <code>network</code>, <code>ids</code>, <code>people</code>, or <code>all</code></td><td><code>--mask names,ids</code></td></tr>
                 <tr><td><code>--ca-cert</code></td><td>Path to a custom root/intermediate CA PEM bundle for TLS-verified collectors (also <code>KOLLECT_CA_CERT</code>)</td><td><code>--ca-cert /etc/ssl/corp-ca.pem</code></td></tr>
+                <tr><td><code>--scan-local-creds</code></td><td>Allow auto-detecting local CLI tokens/configs (set <code>=false</code> or <code>KOLLECT_SCAN_LOCAL_CREDS=false</code> to disable)</td><td><code>--scan-local-creds=false</code></td></tr>
                 <tr><td><code>--help</code></td><td>Show all flags</td><td><code>--help</code></td></tr>
             </tbody>
         </table>
@@ -292,6 +293,84 @@
             </tbody>
         </table>
 
+        <h4>Cloudflare</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--cloudflare-token</code></td><td>Cloudflare API token (prefer <code>CLOUDFLARE_API_TOKEN</code>)</td><td><code>--cloudflare-token ******</code></td></tr>
+                <tr><td><code>--cloudflare-account</code></td><td>Optional Account ID to scope Workers, KV, R2, D1, and Zero Trust tunnels</td><td><code>--cloudflare-account &lt;id&gt;</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>SUSE Rancher</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--rancher-url</code></td><td>Rancher server URL (or <code>RANCHER_URL</code>)</td><td><code>--rancher-url https://rancher.example.com</code></td></tr>
+                <tr><td><code>--rancher-token</code></td><td>Bearer API token (prefer <code>RANCHER_TOKEN</code>)</td><td><code>--rancher-token token-xxxx:secret</code></td></tr>
+                <tr><td><code>--rancher-insecure</code></td><td>Skip TLS certificate verification</td><td><code>--rancher-insecure</code></td></tr>
+                <tr><td><code>--rancher-deep</code></td><td>Collect full Kubernetes inventory per managed cluster via Rancher proxy (<code>all</code> or comma-separated IDs/names)</td><td><code>--rancher-deep all</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>XCP-ng / XenServer</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--xcpng-server</code></td><td>Pool master address (XAPI; pool members redirect to master)</td><td><code>--xcpng-server 192.168.1.10</code></td></tr>
+                <tr><td><code>--xcpng-username</code></td><td>XAPI username (defaults to <code>root</code>)</td><td><code>--xcpng-username root</code></td></tr>
+                <tr><td><code>--xcpng-password</code></td><td>XAPI password (prefer <code>XCPNG_PASSWORD</code>)</td><td><code>--xcpng-password ******</code></td></tr>
+                <tr><td><code>--xcpng-insecure</code></td><td>Skip TLS certificate verification</td><td><code>--xcpng-insecure</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>OpenStack</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--openstack-auth-url</code></td><td>Keystone v3 or Horizon URL (or <code>OS_AUTH_URL</code>)</td><td><code>--openstack-auth-url https://cloud.example.com:5000/v3</code></td></tr>
+                <tr><td><code>--openstack-username</code></td><td>Keystone username (<code>OS_USERNAME</code>)</td><td><code>--openstack-username admin</code></td></tr>
+                <tr><td><code>--openstack-password</code></td><td>Keystone password (prefer <code>OS_PASSWORD</code>)</td><td><code>--openstack-password ******</code></td></tr>
+                <tr><td><code>--openstack-project</code></td><td>Project/tenant name (<code>OS_PROJECT_NAME</code>)</td><td><code>--openstack-project admin</code></td></tr>
+                <tr><td><code>--openstack-user-domain</code></td><td>User domain name (default <code>Default</code>)</td><td><code>--openstack-user-domain Default</code></td></tr>
+                <tr><td><code>--openstack-project-domain</code></td><td>Project domain name (default <code>Default</code>)</td><td><code>--openstack-project-domain Default</code></td></tr>
+                <tr><td><code>--openstack-app-cred-id</code></td><td>Application credential ID (<code>OS_APPLICATION_CREDENTIAL_ID</code>)</td><td><code>--openstack-app-cred-id &lt;id&gt;</code></td></tr>
+                <tr><td><code>--openstack-app-cred-secret</code></td><td>Application credential secret (<code>OS_APPLICATION_CREDENTIAL_SECRET</code>)</td><td><code>--openstack-app-cred-secret ******</code></td></tr>
+                <tr><td><code>--openstack-region</code></td><td>Optional region filter (<code>OS_REGION_NAME</code>)</td><td><code>--openstack-region RegionOne</code></td></tr>
+                <tr><td><code>--openstack-cloud</code></td><td>Named cloud from <code>clouds.yaml</code> (<code>OS_CLOUD</code>)</td><td><code>--openstack-cloud mycloud</code></td></tr>
+                <tr><td><code>--openstack-insecure</code></td><td>Skip TLS certificate verification (<code>OS_INSECURE</code>)</td><td><code>--openstack-insecure</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Databricks (Experimental)</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--databricks-host</code></td><td>Workspace URL (or <code>DATABRICKS_HOST</code>)</td><td><code>--databricks-host https://adb-xxxx.azuredatabricks.net</code></td></tr>
+                <tr><td><code>--databricks-token</code></td><td>Personal Access Token (prefer <code>DATABRICKS_TOKEN</code>)</td><td><code>--databricks-token dapi...</code></td></tr>
+                <tr><td><code>--databricks-client-id</code></td><td>OAuth M2M service principal client ID</td><td><code>--databricks-client-id &lt;id&gt;</code></td></tr>
+                <tr><td><code>--databricks-client-secret</code></td><td>OAuth M2M service principal secret</td><td><code>--databricks-client-secret ******</code></td></tr>
+                <tr><td><code>--databricks-profile</code></td><td>Profile from <code>~/.databrickscfg</code></td><td><code>--databricks-profile DEFAULT</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Snowflake (Experimental)</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--snowflake-account</code></td><td>Account identifier (<code>org-account</code>, or <code>SNOWFLAKE_ACCOUNT</code>)</td><td><code>--snowflake-account acme-prod</code></td></tr>
+                <tr><td><code>--snowflake-user</code></td><td>Snowflake user (<code>SNOWFLAKE_USER</code>)</td><td><code>--snowflake-user kollect_ro</code></td></tr>
+                <tr><td><code>--snowflake-token</code></td><td>Programmatic Access Token / password (<code>SNOWFLAKE_TOKEN</code>)</td><td><code>--snowflake-token ******</code></td></tr>
+                <tr><td><code>--snowflake-private-key</code></td><td>RSA private key PEM path for key-pair JWT auth</td><td><code>--snowflake-private-key ~/.ssh/rsa_key.p8</code></td></tr>
+                <tr><td><code>--snowflake-role</code></td><td>Optional role</td><td><code>--snowflake-role ACCOUNTADMIN</code></td></tr>
+                <tr><td><code>--snowflake-warehouse</code></td><td>Optional warehouse</td><td><code>--snowflake-warehouse COMPUTE_WH</code></td></tr>
+            </tbody>
+        </table>
+
+        <h4>Atlassian Bitbucket Cloud</h4>
+        <table class="flag-table">
+            <tbody>
+                <tr><td><code>--bitbucket-workspace</code></td><td>Bitbucket workspace slug (or <code>BITBUCKET_WORKSPACE</code>)</td><td><code>--bitbucket-workspace my-team</code></td></tr>
+                <tr><td><code>--bitbucket-email</code></td><td>Atlassian account email (falls back to <code>ATLASSIAN_EMAIL</code>)</td><td><code>--bitbucket-email you@example.com</code></td></tr>
+                <tr><td><code>--bitbucket-token</code></td><td>Workspace/API token (falls back to <code>ATLASSIAN_API_TOKEN</code>)</td><td><code>--bitbucket-token ******</code></td></tr>
+                <tr><td><code>--bitbucket-include-pipelines</code></td><td>Collect pipeline runs (default on)</td><td><code>--bitbucket-include-pipelines=false</code></td></tr>
+            </tbody>
+        </table>
+
         <h4>Inventory history (PostgreSQL, optional)</h4>
         <p>Setting a database host (or <code>KOLLECT_DATABASE_URL</code>) saves each CLI collection as a run. Without one, Kollect behaves exactly as before.</p>
         <table class="flag-table">
@@ -373,6 +452,47 @@ export ATLASSIAN_API_TOKEN="******"
 export JIRA_API_TOKEN="******"         # also JIRA_SITE / JIRA_EMAIL
 # also CONFLUENCE_SITE / CONFLUENCE_EMAIL
 export CONFLUENCE_API_TOKEN="******"</code></pre></div>
+
+        <h3>Cloudflare</h3>
+        <div class="code-block"><pre><code>export CLOUDFLARE_API_TOKEN="******"
+export CLOUDFLARE_ACCOUNT_ID="optional-account-id"</code></pre></div>
+
+        <h3>SUSE Rancher</h3>
+        <div class="code-block"><pre><code>export RANCHER_URL="https://rancher.example.com"
+export RANCHER_TOKEN="token-xxxxx:secret"
+export RANCHER_INSECURE="true"
+export RANCHER_DEEP="all"   # optional: collect full K8s inventory per cluster</code></pre></div>
+
+        <h3>XCP-ng / XenServer</h3>
+        <div class="code-block"><pre><code>export XCPNG_SERVER="192.168.1.10"
+export XCPNG_USERNAME="root"
+export XCPNG_PASSWORD="******"
+export XCPNG_INSECURE="true"</code></pre></div>
+
+        <h3>OpenStack</h3>
+        <div class="code-block"><pre><code># Standard OpenStack OS_* variables (or OS_CLOUD with clouds.yaml)
+export OS_AUTH_URL="https://cloud.example.com:5000/v3"
+export OS_USERNAME="admin"
+export OS_PASSWORD="******"
+export OS_PROJECT_NAME="admin"
+export OS_USER_DOMAIN_NAME="Default"
+export OS_PROJECT_DOMAIN_NAME="Default"
+# export OS_INSECURE="true"</code></pre></div>
+
+        <h3>Databricks &amp; Snowflake (Experimental)</h3>
+        <div class="code-block"><pre><code># Databricks
+export DATABRICKS_HOST="https://adb-xxxxxxxx.azuredatabricks.net"
+export DATABRICKS_TOKEN="dapi..."
+
+# Snowflake
+export SNOWFLAKE_ACCOUNT="org-account"
+export SNOWFLAKE_USER="kollect_ro"
+export SNOWFLAKE_TOKEN="******"</code></pre></div>
+
+        <h3>Atlassian Bitbucket Cloud</h3>
+        <div class="code-block"><pre><code>export BITBUCKET_WORKSPACE="my-workspace"
+export ATLASSIAN_EMAIL="you@example.com"
+export ATLASSIAN_API_TOKEN="******"</code></pre></div>
 
         <h3>Inventory history (PostgreSQL)</h3>
         <div class="code-block"><pre><code>export KOLLECT_DB_HOST="localhost"

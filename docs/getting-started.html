@@ -138,19 +138,21 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
 ./kollect --inventory all --browser
 
 # Valid inventory types:
-# kubernetes, openshift, aws, azure, gcp, oci, terraform, vault,
-# docker, vsphere, proxmox, hyperv, nutanix, hpevme, github, gitlab,
-# azuredevops, jira, confluence, all</code></pre>
+# kubernetes, openshift, rancher, docker, aws, azure, gcp, oci, cloudflare,
+# terraform, vault, vsphere, proxmox, hyperv, nutanix, hpevme, xcpng,
+# openstack, databricks, snowflake, github, gitlab, azuredevops, jira,
+# confluence, bitbucket, all</code></pre>
         </div>
 
-        <h3>3. Explore snapshots, costs and AI</h3>
+        <h3>3. Explore snapshots, costs, topology and AI</h3>
         <div class="code-block">
-            <pre><code># Hunt snapshots across Kubernetes, AWS, Azure and GCP
+            <pre><code># Hunt snapshots across Kubernetes, cloud, and virtualization platforms
 ./kollect --snapshots
 
-# Start the MCP server for AI tools like Claude
+# Start the MCP server for AI tools (Claude, Cursor, VS Code, Antigravity)
 ./kollect --mcp</code></pre>
         </div>
+        <p>See the <a href="api.html#mcp">MCP Server &amp; Client Setup</a> section in the API Reference for ready-to-paste client configs.</p>
 
         <div class="info">
             <p><strong>Note:</strong> Kollect uses your existing cloud CLI configurations (AWS profiles, <code>az login</code>, <code>gcloud</code>, kubeconfig, Docker socket) by default. It never stores or transmits credentials — collected inventory data stays local and is only rendered in your browser.</p>
@@ -179,19 +181,26 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
             <li><strong>Azure</strong> — VMs, VMSS, AKS, disks, storage accounts, blob containers, file shares, VNets, SQL, CosmosDB, App Services, Key Vaults, snapshots</li>
             <li><strong>GCP</strong> — Compute, GKE, Cloud Run, Functions, disks, GCS, Filestore, Cloud SQL, BigQuery, Pub/Sub, VPCs, snapshots, machine images</li>
             <li><strong>Oracle Cloud (OCI)</strong> — every subscribed region and compartment: compute instances, boot/block volumes with backup policies, volume backups, Object Storage, File Storage, Autonomous DB, DB systems, MySQL, OKE, VCNs</li>
+            <li><strong>Cloudflare</strong> — zones, DNS records, SSL/TLS settings, Workers/Pages, KV/R2/D1, WAF rulesets, and Zero Trust tunnels</li>
             <li><strong>Kubernetes</strong> — nodes, namespaces, workloads, services, ingress, PV/PVC/StorageClass, VolumeSnapshots, CRDs, KubeVirt VMs and DataVolumes</li>
             <li><strong>OpenShift</strong> — the Kubernetes data plus Projects, Routes, DeploymentConfigs, BuildConfigs, ImageStreams, SCCs, Operators, MachineSets and OpenShift Virtualization VMs</li>
+            <li><strong>SUSE Rancher</strong> — managed clusters, nodes, projects, Rancher Apps (flags Veeam Kasten, Rancher Backups, Velero), Fleet GitRepos, cloud credential names, and optional deep Kubernetes collection per cluster</li>
             <li><strong>Docker</strong> — containers, images, volumes, networks</li>
             <li><strong>VMware vSphere</strong> — VMs, hosts, clusters, datacenters, datastores, networks, resource pools, snapshot trees, performance stats and tags</li>
             <li><strong>Hyper-V</strong> — standalone hosts or Failover Clusters over WinRM, VMs and checkpoints</li>
-            <li><strong>Proxmox VE</strong> — nodes, QEMU VMs, LXC, storage, pools, networks, snapshots and tags</li>
-            <li><strong>Nutanix AHV</strong> — cluster, hosts, VMs, containers, volume groups, protection domains, snapshots</li>
+            <li><strong>Proxmox VE</strong> — nodes, QEMU VMs, LXC, deduplicated shared storage, pools, networks, SDN zones/VNets, snapshots and tags</li>
+            <li><strong>Nutanix AHV</strong> — Prism Element (v2.0) and Prism Central (v4): cluster, hosts, VMs, containers, volume groups, protection domains and snapshots</li>
             <li><strong>HPE VM Essentials</strong> — clouds, clusters, hosts, VMs (including discovered VMs), datastores, networks, snapshots and backups via the Morpheus API</li>
+            <li><strong>XCP-ng / XenServer</strong> — pool, hosts, VMs (guest OS/IPs), disks, storage repositories, networks, VM and disk snapshots (including CBT metadata) via XAPI</li>
+            <li><strong>OpenStack</strong> — Keystone v3 + service-catalog APIs: projects, hypervisors, VMs, flavors, Cinder volumes &amp; snapshots, Glance images, Neutron networking, and Swift containers</li>
+            <li><strong>Databricks</strong> <em>(Experimental)</em> — workspaces, clusters, jobs, SQL warehouses, and Unity Catalog</li>
+            <li><strong>Snowflake</strong> <em>(Experimental)</em> — databases, schemas, tables, storage, warehouses, users, and roles</li>
             <li><strong>Terraform</strong> — resources, outputs and variables from local or remote state</li>
             <li><strong>Vault</strong> — server info, auth methods, secrets engines, policies, namespaces, audit devices</li>
             <li><strong>GitHub</strong> — repositories, branches, tags, languages, releases, LFS, org members and teams (github.com or Enterprise Server)</li>
             <li><strong>GitLab (GitLab.com)</strong> — groups, subgroups and projects with storage statistics, branches, tags, releases, open MRs, pipelines, environments, CI/CD variable keys (never values), webhooks, members and group runners</li>
             <li><strong>Azure DevOps</strong> — repos, CI/CD, access &amp; identity, boards, artifacts and governance</li>
+            <li><strong>Atlassian Bitbucket Cloud</strong> — workspaces, repositories, branches, pull requests, and pipelines</li>
             <li><strong>Jira Cloud</strong> — projects, issues, boards, sprints, workflows, schemes, Service Management, users, audit summary</li>
             <li><strong>Confluence Cloud</strong> — spaces, pages, versions, blogs, attachments, macros, labels, permissions, audit summary</li>
         </ul>
@@ -204,11 +213,11 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/michaelcade/kollect:latest</code>
         <ol>
             <li><a href="configuration.html">Configure credentials and platform flags</a></li>
             <li><a href="configuration.html">Mask exports or keep a PostgreSQL history of your runs</a></li>
-            <li><a href="api.html">Explore the local REST API</a></li>
+            <li><a href="api.html">Explore the local REST API &amp; MCP server</a></li>
             <li><a href="troubleshooting.html">Troubleshoot connection issues</a></li>
         </ol>
 
-        <p>For help, visit the <a href="https://github.com/MichaelCade/kollect/issues" target="_blank">GitHub issues page</a>.</p>
+        <p>For help, visit the <a href="https://github.com/MichaelCade/kollect-web/issues" target="_blank">GitHub issues page</a>.</p>
 
         <div class="doc-footer">
             <p><a href="../index.html">← Home</a> &nbsp;|&nbsp; <a href="configuration.html">Configuration →</a></p>

@@ -190,6 +190,13 @@
                 <tr><td>POST</td><td><code>/api/proxmox/connect</code></td><td>Connect to Proxmox VE and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/nutanix/connect</code></td><td>Connect to Nutanix Prism and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/hpevme/connect</code></td><td>Connect to the HPE VM Essentials Manager and collect</td></tr>
+                <tr><td>POST</td><td><code>/api/xcpng/connect</code></td><td>Connect to an XCP-ng / XenServer pool master and collect</td></tr>
+                <tr><td>POST</td><td><code>/api/openstack/connect</code></td><td>Connect to OpenStack (Keystone v3 or Horizon URL) and collect</td></tr>
+                <tr><td>POST</td><td><code>/api/rancher/connect</code></td><td>Connect to SUSE Rancher and collect</td></tr>
+                <tr><td>POST</td><td><code>/api/cloudflare/connect</code></td><td>Connect to Cloudflare and collect</td></tr>
+                <tr><td>POST</td><td><code>/api/databricks/connect</code></td><td>Connect to a Databricks workspace and collect</td></tr>
+                <tr><td>POST</td><td><code>/api/snowflake/connect</code></td><td>Connect to a Snowflake account and collect</td></tr>
+                <tr><td>POST</td><td><code>/api/bitbucket/connect</code></td><td>Connect to Atlassian Bitbucket Cloud and collect</td></tr>
                 <tr><td>POST</td><td><code>/api/github/connect</code></td><td>Collect GitHub. Body: <code>target</code> (required: org, user or <code>owner/repo</code>), <code>token</code>, <code>useLocalToken</code>, <code>baseURL</code>, <code>includeMembers</code>, <code>maxRepos</code>, <code>enrichMax</code></td></tr>
                 <tr><td>GET</td><td><code>/api/github/status</code></td><td>Whether a GitHub token exists on this machine: <code>{ "localToken": true, "source": "gh CLI" }</code> (never the token)</td></tr>
                 <tr><td>POST</td><td><code>/api/gitlab/connect</code></td><td>Collect GitLab.com. Body: <code>target</code>, <code>token</code>, <code>useLocalToken</code>, <code>includeMembers</code>, <code>maxProjects</code>, <code>enrichMax</code></td></tr>
@@ -220,14 +227,67 @@
         </table>
         <p>Each run carries <code>id</code>, <code>collectedAt</code>, <code>storedAt</code>, <code>platforms</code>, <code>target</code>, <code>customer</code>, <code>source</code>, <code>label</code>, <code>filename</code> and <code>kollectVersion</code>.</p>
 
-        <h2>MCP server</h2>
-        <p>Running <code>./kollect --mcp</code> starts a Model Context Protocol server (stdio) alongside the API, exposing three tools that read from the endpoints above:</p>
+        <h2 id="mcp">MCP server &amp; client setup</h2>
+        <p>Running <code>kollect --mcp</code> starts a Model Context Protocol server over stdio alongside the local API (64 KB response cap per tool call), exposing four tools:</p>
         <ul>
+            <li><code>collect_inventory</code> — trigger live collection for a platform using configured environment variables or local CLI credentials</li>
             <li><code>read_kollect_data</code> — read <code>/api/data</code>, <code>/api/snapshots</code>, or <code>/api/costs</code></li>
-            <li><code>analyze_kollect_data</code> — read and analyze data against a question</li>
-            <li><code>search_kollect_data</code> — search the data for a term or pattern</li>
+            <li><code>search_kollect_data</code> — search collected inventory for a term or pattern</li>
+            <li><code>analyze_kollect_data</code> — read and analyze collected inventory against a question</li>
         </ul>
-        <div class="info"><p>See <a href="https://github.com/MichaelCade/kollect/blob/main/mcp.md" target="_blank">mcp.md</a> for MCP client configuration.</p></div>
+
+        <h3>Claude Desktop</h3>
+        <p>Add Kollect to <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS) or <code>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows):</p>
+        <div class="code-block"><pre><code>{
+  "mcpServers": {
+    "kollect": {
+      "command": "/usr/local/bin/kollect",
+      "args": ["--mcp", "--port", "8085"],
+      "env": {
+        "VSPHERE_SERVER": "vcenter.example.com",
+        "VSPHERE_USERNAME": "readonly@vsphere.local",
+        "VSPHERE_PASSWORD": "******",
+        "VSPHERE_INSECURE": "true"
+      }
+    }
+  }
+}</code></pre></div>
+
+        <h3>Claude Code (CLI)</h3>
+        <div class="code-block"><pre><code>claude mcp add kollect -- /usr/local/bin/kollect --mcp --port 8085</code></pre></div>
+
+        <h3>Cursor &amp; Antigravity</h3>
+        <p>Add to <code>.cursor/mcp.json</code> (Cursor) or <code>mcp_config.json</code> (Antigravity):</p>
+        <div class="code-block"><pre><code>{
+  "mcpServers": {
+    "kollect": {
+      "command": "kollect",
+      "args": ["--mcp", "--port", "8085"],
+      "env": {
+        "OS_AUTH_URL": "https://cloud.example.com:5000/v3",
+        "OS_USERNAME": "admin",
+        "OS_PASSWORD": "******",
+        "OS_PROJECT_NAME": "admin"
+      }
+    }
+  }
+}</code></pre></div>
+
+        <h3>VS Code (GitHub Copilot MCP)</h3>
+        <p>Add to <code>.vscode/mcp.json</code> in your workspace:</p>
+        <div class="code-block"><pre><code>{
+  "servers": {
+    "kollect": {
+      "type": "stdio",
+      "command": "kollect",
+      "args": ["--mcp", "--port", "8085"]
+    }
+  }
+}</code></pre></div>
+
+        <div class="info">
+            <p><strong>Tip:</strong> Pass a non-default <code>--port</code> (such as <code>8085</code>) in your MCP client config so it doesn't collide with a terminal <code>./kollect --browser</code> session on port <code>8080</code>. Use the <code>env</code> block to pass any platform credentials without writing them to shell history.</p>
+        </div>
 
         <h2>Usage examples</h2>
         <div class="code-block"><pre><code># All collected data
