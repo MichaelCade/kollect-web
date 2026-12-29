@@ -9,7 +9,7 @@
       },
       {
         "name": "kollect-darwin-arm64",
-        "downloads": 1
+        "downloads": 3
       },
       {
         "name": "kollect-linux-386",
@@ -21,7 +21,7 @@
       },
       {
         "name": "kollect-linux-arm64",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-windows-386.exe",
@@ -1221,15 +1221,15 @@
     "assets": [
       {
         "name": "kollect-darwin-amd64",
-        "downloads": 21
+        "downloads": 22
       },
       {
         "name": "kollect-darwin-arm64",
-        "downloads": 26
+        "downloads": 27
       },
       {
         "name": "kollect-linux-386",
-        "downloads": 20
+        "downloads": 22
       },
       {
         "name": "kollect-linux-amd64",
