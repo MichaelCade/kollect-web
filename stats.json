@@ -309,7 +309,7 @@
     "assets": [
       {
         "name": "kollect-darwin-amd64",
-        "downloads": 1
+        "downloads": 2
       },
       {
         "name": "kollect-darwin-arm64",
@@ -1221,7 +1221,7 @@
     "assets": [
       {
         "name": "kollect-darwin-amd64",
-        "downloads": 25
+        "downloads": 26
       },
       {
         "name": "kollect-darwin-arm64",
